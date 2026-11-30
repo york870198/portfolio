@@ -64,6 +64,8 @@ describe('language routing and metadata', () => {
     expect(behavior(to, from, { left: 0, top: 420 })).toEqual({ left: 0, top: 420 })
     await router.push('/when')
     expect(behavior(router.currentRoute.value, from, null)).toEqual({ top: 0, behavior: 'instant' })
+    await router.push('/when#scratch-ticket-board')
+    expect(behavior(router.currentRoute.value, from, null)).toEqual({ el: '#scratch-ticket-board', top: 100, behavior: 'instant' })
   })
 
   it('leaves metadata untouched when navigation is cancelled', async () => {

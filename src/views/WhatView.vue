@@ -37,6 +37,14 @@ const { t } = useI18n({ useScope: 'global' })
             </ul>
             <NavigationLink id="work-evidence-link" to="/when">{{ t('what.evidence.readCase') }}</NavigationLink>
           </section>
+          <section class="work-evidence" aria-labelledby="tool-evidence-title">
+            <h3 id="tool-evidence-title">{{ t('what.evidence.toolTitle') }}</h3>
+            <ul>
+              <li><strong>React{{ t('common.labelSeparator') }}</strong> {{ t('what.evidence.react') }}</li>
+              <li><strong>Node.js{{ t('common.labelSeparator') }}</strong> {{ t('what.evidence.node') }}</li>
+            </ul>
+            <NavigationLink id="tool-evidence-link" to="/when#scratch-ticket-board">{{ t('what.evidence.readTool') }}</NavigationLink>
+          </section>
         </QnACard>
 
         <QnACard

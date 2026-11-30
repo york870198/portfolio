@@ -115,6 +115,23 @@ export default {
       "stack": "TypeScript、Vite、Capacitor（Android）",
       "outcome": "4 天從第一個 commit 到送審 Google Play 封閉測試；記錄 12 份架構決策。"
     },
+    "scratchTicketBoard": {
+      "title": "Scratch Ticket Board（個人專案）",
+      "summary": "為使用 coding agent 的開發流程打造唯讀看板，集中呈現本機 Markdown 工單的系列進度、依賴關係與符合前置條件的決策工單。",
+      "labels": {
+        "features": "主要功能：",
+        "stack": "使用技術：",
+        "outcome": "交付成果：",
+        "npm": "npm 套件：",
+        "github": "GitHub 原始碼："
+      },
+      "features": "支援搜尋、狀態篩選與繁中／英文切換，可複製文件路徑或在 VS Code 開啟工單；不編輯工單、變更狀態或啟動代理。",
+      "stack": "React、TypeScript、Node.js、Vite；以 Vitest、Playwright 建立測試。",
+      "outcome": "發布至 npm，提供 CLI 啟動方式、工單格式文件與使用說明。",
+      "previewAlt": "Scratch Ticket Board 英文介面：搜尋與狀態篩選、各工單系列的結案數量，以及文件路徑複製功能。",
+      "previewCaption": "實際操作畫面（英文介面）",
+      "openPreview": "檢視原始截圖"
+    },
     "title": "經歷",
     "subtitle": "任職、升遷與產品交付經驗。",
     "previousRole": {
@@ -128,7 +145,11 @@ export default {
       "pinia": "管理頁面狀態。",
       "rxjs": "處理後端非同步資料變化。",
       "websocket": "接收即時互動訊息。",
-      "readCase": "閱讀工作經歷與案例"
+      "readCase": "閱讀工作經歷與案例",
+      "toolTitle": "Scratch Ticket Board｜開發者工具",
+      "react": "以 React 實作本機 Markdown 工單看板，提供搜尋、狀態篩選與繁中／英文介面。",
+      "node": "以 Node.js 提供 CLI 與本機唯讀 HTTP 服務，封裝為 npm 套件。",
+      "readTool": "閱讀工具介紹與實際畫面"
     },
     "title": "技能",
     "subtitle": "技能與專案中的實際用途。",

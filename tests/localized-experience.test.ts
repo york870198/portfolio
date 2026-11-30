@@ -47,6 +47,34 @@ async function mountSite(url: string) {
 }
 
 describe('localized reading experience', () => {
+  it.each(['zh-TW', 'en'])('opens the tool case from the %s skills page with its language and anchor', async locale => {
+    const router = await mountSite(`/what?lang=${locale}`)
+    const link = document.querySelector<HTMLAnchorElement>('#tool-evidence-link')!
+    expect(link.getAttribute('href')).toBe(`/portfolio/when?lang=${locale}#scratch-ticket-board`)
+    const navigation = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
+    link.click()
+    await navigation
+    await nextTick()
+    expect(router.currentRoute.value.fullPath).toBe(`/when?lang=${locale}#scratch-ticket-board`)
+    const project = document.querySelector('#scratch-ticket-board')!
+    const image = project.querySelector('img')!
+    expect(image.alt).toBeTruthy()
+    expect(project.querySelector('.project-preview a')!.getAttribute('href')).toBe(image.getAttribute('src'))
+    expect(project.querySelector('a[href="https://www.npmjs.com/package/scratch-ticket-board"]')).not.toBeNull()
+    expect(document.querySelector('#mountain-dog')).not.toBeNull()
+    expect(document.querySelectorAll('#scratch-ticket-board')).toHaveLength(1)
+  })
+
+  it.each(['zh-TW', 'en'])('includes both projects and printable tool URLs without the screenshot in the %s resume', async locale => {
+    await mountSite(`/resume?lang=${locale}`)
+    const project = document.querySelector('#scratch-ticket-board')!
+    expect(project.querySelector('h3')!.textContent).toContain('Scratch Ticket Board')
+    expect(project.querySelector('figure')).toBeNull()
+    expect(project.querySelector('a[href="https://github.com/york870198/scratch-ticket-board"]')!.textContent).toContain('github.com/york870198/scratch-ticket-board')
+    expect(project.querySelector('a[href="https://www.npmjs.com/package/scratch-ticket-board"]')!.textContent).toContain('npmjs.com/package/scratch-ticket-board')
+    expect(document.querySelector('#mountain-dog h3')).not.toBeNull()
+  })
+
   it.each(['zh-TW', 'en'])('opens the work case from the %s tech stack without changing language', async locale => {
     const router = await mountSite(`/what?lang=${locale}`)
     const link = document.querySelector<HTMLAnchorElement>('#work-evidence-link')!

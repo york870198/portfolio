@@ -18,6 +18,7 @@ const { t } = useI18n({ useScope: 'global' })
       <div class="page-content-flow">
         <WorkExperience />
         <PersonalProject :index="3" />
+        <PersonalProject project="scratchTicketBoard" :index="4" />
       </div>
     </div>
   </div>

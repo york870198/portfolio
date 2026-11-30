@@ -87,6 +87,11 @@ export function createPortfolioRouter(history: RouterHistory = createWebHistory(
     scrollBehavior(to, from, savedPosition) {
       if (savedPosition) return savedPosition
       if (to.path === from.path && to.hash === from.hash) return false
+      if (to.hash) return {
+        el: to.hash,
+        top: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 100,
+        behavior: 'instant'
+      }
       return { top: 0, behavior: 'instant' }
     }
   })

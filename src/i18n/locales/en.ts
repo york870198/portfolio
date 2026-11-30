@@ -116,6 +116,23 @@ export default {
       "stack": "TypeScript, Vite, Capacitor (Android)",
       "outcome": "Went from first commit to a Google Play closed-test submission in 4 days; documented 12 architecture decisions."
     },
+    "scratchTicketBoard": {
+      "title": "Scratch Ticket Board (personal project)",
+      "summary": "A read-only board for coding agent workflows that brings together series progress, dependencies, and decision tickets with satisfied prerequisites from local Markdown files.",
+      "labels": {
+        "features": "Features:",
+        "stack": "Stack:",
+        "outcome": "Delivery:",
+        "npm": "npm package:",
+        "github": "GitHub source:"
+      },
+      "features": "Supports search, status filters, and Traditional Chinese / English switching. Copy document paths or open tickets in VS Code; the tool never edits tickets, changes their state, or launches an agent.",
+      "stack": "React, TypeScript, Node.js, Vite; tests built with Vitest and Playwright.",
+      "outcome": "Published to npm with a CLI, ticket format documentation, and usage instructions.",
+      "previewAlt": "Scratch Ticket Board in English: search and status filters, closed-ticket counts for each series, and document path copying.",
+      "previewCaption": "Actual application screenshot (English interface)",
+      "openPreview": "View full-size screenshot"
+    },
     "title": "Experience",
     "subtitle": "Roles, career progression, and product delivery.",
     "previousRole": {
@@ -129,7 +146,11 @@ export default {
       "pinia": "Managed page state.",
       "rxjs": "Handled asynchronous backend data updates.",
       "websocket": "Received real-time interaction messages.",
-      "readCase": "Read the work experience and case study"
+      "readCase": "Read the work experience and case study",
+      "toolTitle": "Scratch Ticket Board: Developer tool",
+      "react": "Built a local Markdown ticket board with React, including search, status filters, and Traditional Chinese / English interfaces.",
+      "node": "Used Node.js for the CLI and a local read-only HTTP service, packaged for npm.",
+      "readTool": "Read about the tool and see it in use"
     },
     "title": "Skills",
     "subtitle": "Skills and their application in projects.",
@@ -222,7 +243,7 @@ export default {
   "resume": {
     "concise": {
       "location": "Taipei, Taiwan",
-      "projectTitle": "Personal project",
+      "projectTitle": "Personal projects",
       "developmentTitle": "Learning and additional experience",
       "uxCourse": "Google UX Design Certificate: in progress, studying UI/UX design to improve collaboration with designers.",
       "tauri": "Currently using it for a personal project in development.",

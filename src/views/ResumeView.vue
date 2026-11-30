@@ -90,6 +90,7 @@ const { t } = useI18n({ useScope: 'global' })
           <h2 id="resume-project-title" class="resume-section-title">{{ t('resume.concise.projectTitle') }}</h2>
           <div class="section-content-flow">
             <PersonalProject :heading-level="3" />
+            <PersonalProject project="scratchTicketBoard" compact :heading-level="3" />
           </div>
         </section>
 
