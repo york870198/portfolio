@@ -1,66 +1,49 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import NavigationLink from '@/components/NavigationLink.vue'
+
 const { t } = useI18n({ useScope: 'global' })
 </script>
 
 <template>
-  <div class="page notfound-page">
-    <div class="container notfound-container">
-      <div class="card notfound-card">
-        <span class="error-code accent-text">404</span>
-        <h1 class="notfound-title">{{ t('notFound.title') }}</h1>
-        <p class="notfound-desc"> {{ t('notFound.description') }} </p>
-        <div class="notfound-actions">
-          <NavigationLink to="/" class="btn-primary" id="notfound-btn-home">{{ t('common.backHome') }}</NavigationLink>
-        </div>
-      </div>
+  <section class="not-found-page">
+    <div class="container not-found-container">
+      <p class="error-code tnum">404</p>
+      <h1 class="error-title">{{ t('notFound.title') }}</h1>
+      <p class="error-desc">{{ t('notFound.description') }}</p>
+      <NavigationLink to="/" id="notfound-btn-home" class="btn-primary">{{ t('common.backHome') }}</NavigationLink>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped>
-.notfound-page {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - var(--navbar-height) - 120px);
-  padding: 3rem 0;
+.not-found-page {
+  padding: clamp(4rem, 10vw, 7rem) 0;
 }
 
-.notfound-container {
-  display: flex;
-  justify-content: center;
-}
-
-.notfound-card {
-  max-width: 540px;
-  text-align: center;
+.not-found-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 1.25rem;
-  padding: 3.5rem 2.5rem;
+  max-width: 680px;
 }
 
 .error-code {
-  font-family: var(--font-heading);
-  font-size: 5.5rem;
-  font-weight: 800;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 700;
   line-height: 1;
+  color: var(--accent-text);
+  letter-spacing: -0.03em;
 }
 
-.notfound-title {
-  font-size: 1.8rem;
+.error-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-.notfound-desc {
+.error-desc {
+  font-size: 1.0625rem;
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.notfound-actions {
-  margin-top: 0.5rem;
+  max-width: 52ch;
 }
 </style>

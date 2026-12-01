@@ -5,18 +5,22 @@ import { ref, onUnmounted } from 'vue'
 interface Props {
   email?: string
   label?: string
-  variant?: 'primary' | 'secondary' | 'compact'
+  variant?: 'inline' | 'primary' | 'surface'
+  id?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  email: 'contact@example.com',
-  variant: 'secondary'
+  email: 'york870198@gmail.com',
+  variant: 'inline',
+  id: 'quick-contact-btn'
 })
 
 const copied = ref(false)
 let timer: number | null = null
 
-onUnmounted(() => { if (timer) window.clearTimeout(timer) })
+onUnmounted(() => {
+  if (timer) window.clearTimeout(timer)
+})
 
 const copyEmail = async () => {
   try {
@@ -25,34 +29,89 @@ const copyEmail = async () => {
     if (timer) clearTimeout(timer)
     timer = window.setTimeout(() => {
       copied.value = false
-    }, 2200)
-  } catch (err) {
-    // Fallback: window.location.href = `mailto:${props.email}`
+    }, 2400)
+  } catch {
     window.location.href = `mailto:${props.email}`
   }
 }
+
 const { t } = useI18n({ useScope: 'global' })
 </script>
 
 <template>
   <div class="quick-contact-wrapper">
     <button
+      :id="props.id"
       :class="['quick-contact-btn', `variant-${props.variant}`, { 'is-copied': copied }]"
       @click="copyEmail"
       :title="t('common.contact.copyEmail', { email: props.email })"
-      id="quick-contact-btn"
     >
-      <span class="btn-text">{{ props.label ?? t('common.contact.label') }}</span>
+      <span class="btn-text">{{ props.label ?? props.email }}</span>
     </button>
-    <span class="copy-status" role="status">{{ copied ? t('common.contact.emailCopied') : "" }}</span>
+    <span class="copy-status" role="status" aria-live="polite">{{ copied ? t('common.contact.emailCopied') : '' }}</span>
   </div>
 </template>
 
 <style scoped>
-.quick-contact-wrapper { display: inline-flex; position: relative; }
-.quick-contact-btn { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .65rem; color: var(--text-primary); font-size: 13px; white-space: nowrap; }
-.quick-contact-btn:hover, .quick-contact-btn.is-copied { color: var(--accent-primary); }
-.variant-primary { background: var(--accent-primary); color: var(--text-inverse); }
-.variant-secondary { border: 1px solid var(--border-subtle); }
-.copy-status:not(:empty) { position: absolute; top: calc(100% + 12px); right: 0; padding: .65rem 1rem; background: var(--accent-primary); color: var(--text-inverse); white-space: nowrap; font-size: 13px; }
+.quick-contact-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.quick-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.variant-inline {
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.variant-inline:hover,
+.variant-inline.is-copied {
+  color: var(--accent-text);
+}
+
+.variant-surface {
+  padding: 0.6rem 1.1rem;
+  background: var(--bg-surface-strong);
+  border-radius: var(--radius-control);
+}
+
+.variant-surface:hover {
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+}
+
+.variant-primary {
+  padding: 0.65rem 1.25rem;
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+}
+
+.variant-primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+.copy-status:not(:empty) {
+  padding: 0.25rem 0.6rem;
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--radius-control);
+  white-space: nowrap;
+}
 </style>

@@ -27,36 +27,36 @@ async function mountLink(from: string, to: string, target?: string) {
 
 describe('language-aware internal links', () => {
   it('uses the same language-aware target for href, normal clicks and subsequent query changes', async () => {
-    const { router, anchor } = await mountLink('/resume?lang=en&print=true', '/who#intro')
-    expect(anchor.getAttribute('href')).toBe('/portfolio/who?lang=en#intro')
+    const { router, anchor } = await mountLink('/resume?lang=en&print=true', '/#projects')
+    expect(anchor.getAttribute('href')).toBe('/portfolio/?lang=en#projects')
     const navigation = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
     anchor.click()
     await navigation
-    expect(router.currentRoute.value.fullPath).toBe('/who?lang=en#intro')
+    expect(router.currentRoute.value.fullPath).toBe('/?lang=en#projects')
     expect(anchor.getAttribute('aria-current')).toBe('page')
-    await router.push('/who?lang=zh-TW#intro')
+    await router.push('/?lang=zh-TW#projects')
     await nextTick()
-    expect(anchor.getAttribute('href')).toBe('/portfolio/who?lang=zh-TW#intro')
+    expect(anchor.getAttribute('href')).toBe('/portfolio/?lang=zh-TW#projects')
   })
 
   it('keeps new-tab/modified clicks native with a language-bearing href', async () => {
-    const { router, anchor } = await mountLink('/who?lang=en', '/when', '_blank')
+    const { router, anchor } = await mountLink('/?lang=en', '/resume', '_blank')
     const event = new MouseEvent('click', { ctrlKey: true, cancelable: true, bubbles: true })
     anchor.dispatchEvent(event)
     expect(event.defaultPrevented).toBe(false)
-    expect(anchor.getAttribute('href')).toBe('/portfolio/when?lang=en')
-    expect(router.currentRoute.value.fullPath).toBe('/who?lang=en')
+    expect(anchor.getAttribute('href')).toBe('/portfolio/resume?lang=en')
+    expect(router.currentRoute.value.fullPath).toBe('/?lang=en')
   })
 
   it('changes same-page language without a View Transition', async () => {
     const transition = vi.fn()
     Object.defineProperty(document, 'startViewTransition', { configurable: true, value: transition })
     vi.stubGlobal('matchMedia', () => ({ matches: false }))
-    const { router, anchor } = await mountLink('/who?lang=en', '/who?lang=zh-TW')
+    const { router, anchor } = await mountLink('/?lang=en', '/?lang=zh-TW')
     const navigation = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
     anchor.click()
     await navigation
-    expect(router.currentRoute.value.fullPath).toBe('/who?lang=zh-TW')
+    expect(router.currentRoute.value.fullPath).toBe('/?lang=zh-TW')
     expect(transition).not.toHaveBeenCalled()
   })
 
@@ -66,11 +66,11 @@ describe('language-aware internal links', () => {
       value: (update: () => Promise<void>) => ({ ready: Promise.reject(new Error('Snapshot skipped')), updateCallbackDone: update() })
     })
     vi.stubGlobal('matchMedia', () => ({ matches: false }))
-    const { router, anchor } = await mountLink('/who?lang=en', '/when')
+    const { router, anchor } = await mountLink('/?lang=en', '/resume')
     const navigation = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
     anchor.click()
     await navigation
-    expect(router.currentRoute.value.fullPath).toBe('/when?lang=en')
+    expect(router.currentRoute.value.fullPath).toBe('/resume?lang=en')
   })
 
   it.each([

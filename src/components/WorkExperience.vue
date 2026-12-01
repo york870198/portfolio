@@ -1,38 +1,139 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import QnACard from '@/components/QnACard.vue'
 
 const props = withDefaults(defineProps<{
   compact?: boolean
   headingLevel?: 2 | 3
-}>(), { compact: false, headingLevel: 2 })
+}>(), { compact: false, headingLevel: 3 })
+
 const { t } = useI18n({ useScope: 'global' })
 const contributions = ['delivery', 'requirements', 'api', 'verification'] as const
 </script>
 
 <template>
-  <QnACard
-    :heading-level="props.headingLevel"
-    :index="props.compact ? undefined : 1"
-    :question="t('when.employment.employer')"
-    :highlight="t('when.employment.roles')"
-  >
-    <p>{{ t('when.previousRole.highlight') }} · {{ t('when.employment.promotion') }}</p>
-  </QnACard>
+  <article id="vue3-rebuild" class="work-experience resume-block">
+    <div class="work-meta">
+      <component :is="`h${props.headingLevel}`" class="work-employer">{{ t('experience.employer') }}</component>
+      <p class="work-roles">{{ t('experience.roles') }}</p>
+      <p class="work-period tnum">{{ t('experience.period') }} · {{ t('experience.promotion') }}</p>
+      <p class="work-outcome">{{ t('experience.outcome') }}</p>
+    </div>
 
-  <QnACard
-    id="vue3-rebuild"
-    :heading-level="props.headingLevel"
-    :index="props.compact ? undefined : 2"
-    :question="t('when.project.title')"
-    :highlight="t('when.project.summary')"
-  >
-    <p>{{ t('when.project.outcome') }}</p>
-    <ul>
-      <li v-for="item in contributions" :key="item">
-        <strong>{{ t(`when.project.labels.${item}`) }}</strong>
-        {{ t(`${props.compact ? 'resume.project' : 'when.project'}.${item}`) }}
-      </li>
-    </ul>
-  </QnACard>
+    <div class="work-detail">
+      <component :is="`h${props.headingLevel}`" class="work-project-title">{{ t('experience.projectTitle') }}</component>
+      <p class="work-summary">{{ t('experience.projectSummary') }}</p>
+      <ul class="work-contributions">
+        <li v-for="item in contributions" :key="item">
+          <strong>{{ t(`experience.labels.${item}`) }}</strong>
+          {{ t(`${props.compact ? 'resume.project' : 'experience'}.${item}`) }}
+        </li>
+      </ul>
+    </div>
+  </article>
 </template>
+
+<style scoped>
+.work-experience {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.36fr) minmax(0, 0.64fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.work-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--bg-surface);
+}
+
+.work-employer {
+  font-size: var(--text-lead);
+  font-weight: 700;
+}
+
+.work-roles {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.work-period {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.work-outcome {
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.work-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.work-project-title {
+  font-size: var(--text-lead);
+  font-weight: 700;
+}
+
+.work-summary {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--text-primary);
+  max-width: 66ch;
+}
+
+.work-contributions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  list-style: none;
+  margin-top: 0.25rem;
+}
+
+.work-contributions li {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+.work-contributions strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .work-experience {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .work-experience {
+    display: block !important;
+  }
+
+  .work-meta {
+    padding: 0 0 0.75rem !important;
+    background: transparent !important;
+    gap: 0.25rem !important;
+  }
+
+  .work-detail {
+    gap: 0.5rem !important;
+  }
+
+  .work-contributions {
+    gap: 0.45rem !important;
+    padding-left: 1rem !important;
+    list-style: disc !important;
+  }
+}
+</style>

@@ -3,7 +3,7 @@ import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
 
-// Preload the latin Work Sans file so text doesn't wait for CSS to discover it.
+// Preload the latin Vend Sans file so headings don't wait for CSS discovery.
 function preloadLatinFont(): Plugin {
   let base = '/'
   return {
@@ -13,7 +13,7 @@ function preloadLatinFont(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(_html, { bundle }) {
-        const font = Object.keys(bundle ?? {}).find(file => /work-sans-latin-wght-normal-[\w-]+\.woff2$/.test(file))
+        const font = Object.keys(bundle ?? {}).find(file => /vend-sans-2-[\w-]+\.woff2$/.test(file))
         if (!font) return
         return [{ tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: base + font, crossorigin: '' }, injectTo: 'head' }]
       }

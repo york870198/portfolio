@@ -1,143 +1,867 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { computed, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import NavigationLink from '@/components/NavigationLink.vue'
-import Icon from '@/components/Icon.vue'
+import QuickContact from '@/components/QuickContact.vue'
+import WorkExperience from '@/components/WorkExperience.vue'
+import PersonalProject from '@/components/PersonalProject.vue'
+import SkillGrid from '@/components/SkillGrid.vue'
+import scratchTicketBoardPreview from '@/assets/scratch-ticket-board.png'
 
-const activeTag = ref('WHO')
+type WorkItemId = 'scratchTicketBoard' | 'mountainDog' | 'vue3Rebuild'
 
-interface DimensionItem {
-  tag: string
-  titleKey: string
-  subtitleKey: string
-  path: string
-}
+const activeWork = ref<WorkItemId>('scratchTicketBoard')
+const pageRoot = ref<HTMLElement>()
+let revealObserver: IntersectionObserver | undefined
 
-const dimensions: DimensionItem[] = [
-  {
-    tag: 'WHO',
-    titleKey: 'home.who.title',
-    subtitleKey: 'home.who.subtitle',
-    path: '/who'
-  },
-  {
-    tag: 'WHEN',
-    titleKey: 'home.when.title',
-    subtitleKey: 'home.when.subtitle',
-    path: '/when'
-  },
-  {
-    tag: 'WHAT',
-    titleKey: 'home.what.title',
-    subtitleKey: 'home.what.subtitle',
-    path: '/what'
-  },
-  {
-    tag: 'WHERE',
-    titleKey: 'home.where.title',
-    subtitleKey: 'home.where.subtitle',
-    path: '/where'
-  },
-  {
-    tag: 'WHY',
-    titleKey: 'home.why.title',
-    subtitleKey: 'home.why.subtitle',
-    path: '/why'
-  },
-  {
-    tag: 'HOW',
-    titleKey: 'home.how.title',
-    subtitleKey: 'home.how.subtitle',
-    path: '/how'
-  }
+const workItems: { id: WorkItemId; titleKey: string; metaKey: string }[] = [
+  { id: 'scratchTicketBoard', titleKey: 'projects.scratchTicketBoard.title', metaKey: 'projects.scratchTicketBoard.shortMeta' },
+  { id: 'mountainDog', titleKey: 'projects.mountainDog.title', metaKey: 'projects.mountainDog.shortMeta' },
+  { id: 'vue3Rebuild', titleKey: 'projects.vue3Rebuild.title', metaKey: 'projects.vue3Rebuild.shortMeta' }
 ]
 
-const activeDimension = computed(() => dimensions.find(item => item.tag === activeTag.value) ?? dimensions[0]!)
+const socialLinks = [
+  { id: 'github', name: 'GitHub', url: 'https://github.com/york870198', descKey: 'contact.links.github' },
+  { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/fay-chung-682698224/', descKey: 'contact.links.linkedin' },
+  { id: 'cake', name: 'Cake', url: 'https://www.cake.me/me/fayang', descKey: 'contact.links.cake' }
+]
+
+const beyondKeys = ['uxCourse', 'tauri', 'flutter', 'capacitor', 'python'] as const
+
+onMounted(() => {
+  const root = pageRoot.value
+  if (!root || typeof IntersectionObserver === 'undefined') return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const targets = [...root.querySelectorAll<HTMLElement>('[data-reveal]')]
+  if (!targets.length) return
+
+  root.classList.add('reveal-ready')
+  revealObserver = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-reveal', 'visible')
+          revealObserver?.unobserve(entry.target)
+        }
+      }
+    },
+    { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+  )
+
+  for (const el of targets) revealObserver.observe(el)
+})
+
+onUnmounted(() => {
+  revealObserver?.disconnect()
+})
 
 const { t } = useI18n({ useScope: 'global' })
 </script>
 
 <template>
-  <div class="page home-page">
-    <div class="container home-container">
-      <section class="hero-section">
-        <h1 class="hero-title"><span class="hero-intro">{{ t('home.hero.intro') }}</span>{{ ' ' }}<span class="hero-name">Fay.</span></h1>
-        <p class="hero-description">{{ t('home.who.subtitle') }}</p>
-        <NavigationLink to="/resume" class="hero-resume">{{ t('home.viewResume') }} <Icon name="arrow-right" /></NavigationLink>
-        <div class="hero-preview" aria-hidden="true">
-          <span :key="activeTag" class="preview-word">{{ activeTag }}?</span>
-          <span>{{ t(activeDimension.titleKey) }}</span>
-        </div>
-      </section>
-      <nav class="dimensions-section" :aria-label="t('common.dimensions')">
-        <div class="index-label"><span>{{ t('common.dimensions') }}</span><span>{{ t('common.index') }} <Icon name="arrow-down" /></span></div>
-        <NavigationLink v-for="item in dimensions" :key="item.tag" :to="item.path" class="dimension-card" :id="'dimension-card-' + item.tag.toLowerCase()" @mouseenter="activeTag = item.tag" @focusin="activeTag = item.tag">
-          <div class="dimension-copy">
-            <div class="dimension-heading"><span class="dimension-tag" :style="{ viewTransitionName: 'dimension-' + item.tag.toLowerCase() }">{{ item.tag }}</span><h2 class="dimension-title">{{ t(item.titleKey) }}</h2></div>
-            <p class="dimension-subtitle">{{ t(item.subtitleKey) }}</p>
+  <div ref="pageRoot" class="home-page">
+    <!-- First Viewport: Monumental Identity + 4-Column Specification Ledger + Interactive Work Stage -->
+    <section class="hero-band" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-header">
+          <h1 id="hero-heading" class="hero-name motion-enter">Fay Chung</h1>
+          <div class="hero-intro motion-enter motion-delay-1">
+            <p class="hero-role">{{ t('hero.role') }}</p>
+            <p class="hero-summary">{{ t('hero.summary') }}</p>
+            <div class="hero-mobile-cta">
+              <NavigationLink to="/resume" class="btn-primary">{{ t('common.navbar.downloadResume') }}</NavigationLink>
+            </div>
           </div>
-          <span class="explore-arrow"><Icon name="arrow-up-right" /></span>
-        </NavigationLink>
-      </nav>
-    </div>
+        </div>
+
+        <dl class="spec-ledger motion-enter motion-delay-2">
+          <div class="spec-cell">
+            <dt class="spec-label">{{ t('hero.spec.tenureLabel') }}</dt>
+            <dd class="spec-value tnum">{{ t('hero.spec.tenureValue') }}</dd>
+          </div>
+          <div class="spec-cell">
+            <dt class="spec-label">{{ t('hero.spec.stackLabel') }}</dt>
+            <dd class="spec-value">{{ t('hero.spec.stackValue') }}</dd>
+          </div>
+          <div class="spec-cell">
+            <dt class="spec-label">{{ t('hero.spec.emailLabel') }}</dt>
+            <dd class="spec-value">
+              <QuickContact id="hero-email-copy" email="york870198@gmail.com" variant="inline" />
+            </dd>
+          </div>
+          <div class="spec-cell">
+            <dt class="spec-label">{{ t('hero.spec.modeLabel') }}</dt>
+            <dd class="spec-value">{{ t('hero.spec.modeValue') }}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Selected Work Interactive Stage + Personal Projects Specification Strip -->
+    <section id="projects" class="section-block projects-section" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 id="projects-heading" class="sr-only">{{ t('projects.heading') }}</h2>
+
+        <div class="work-stage motion-enter motion-delay-3">
+          <div class="work-ledger" role="tablist" :aria-label="t('projects.switcherLabel')">
+            <button
+              v-for="item in workItems"
+              :key="item.id"
+              :id="`work-tab-${item.id}`"
+              type="button"
+              role="tab"
+              :aria-selected="activeWork === item.id"
+              :aria-controls="`work-panel-${item.id}`"
+              :class="['ledger-row', { 'is-active': activeWork === item.id }]"
+              @click="activeWork = item.id"
+            >
+              <span class="ledger-indicator" aria-hidden="true"></span>
+              <span class="ledger-copy">
+                <span class="ledger-title">{{ t(item.titleKey) }}</span>
+                <span class="ledger-meta tnum">{{ t(item.metaKey) }}</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="stage-viewport">
+            <div
+              v-if="activeWork === 'scratchTicketBoard'"
+              id="work-panel-scratchTicketBoard"
+              role="tabpanel"
+              aria-labelledby="work-tab-scratchTicketBoard"
+              class="stage-panel"
+            >
+              <figure class="stage-figure" data-ui>
+                <img
+                  :src="scratchTicketBoardPreview"
+                  :alt="t('projects.scratchTicketBoard.previewAlt')"
+                  width="1856"
+                  height="1157"
+                  decoding="async"
+                />
+                <figcaption class="stage-caption">
+                  <span>{{ t('projects.scratchTicketBoard.previewCaption') }}</span>
+                  <div class="stage-links">
+                    <a :href="scratchTicketBoardPreview" target="_blank" rel="noopener noreferrer" class="stage-link">
+                      {{ t('projects.scratchTicketBoard.openPreview') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                    </a>
+                    <a href="https://www.npmjs.com/package/scratch-ticket-board" target="_blank" rel="noopener noreferrer" class="stage-link">
+                      npm<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                    </a>
+                    <a href="https://github.com/york870198/scratch-ticket-board" target="_blank" rel="noopener noreferrer" class="stage-link">
+                      GitHub<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                    </a>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div
+              v-else-if="activeWork === 'mountainDog'"
+              id="work-panel-mountainDog"
+              role="tabpanel"
+              aria-labelledby="work-tab-mountainDog"
+              class="stage-panel stage-spec-sheet"
+            >
+              <p class="stage-status tnum">{{ t('projects.mountainDog.period') }}</p>
+              <h3 class="stage-heading">{{ t('projects.mountainDog.title') }}</h3>
+              <p class="stage-summary">{{ t('projects.mountainDog.summary') }}</p>
+              <ul class="stage-spec-list">
+                <li><strong>{{ t('projects.mountainDog.labels.approach') }}</strong> {{ t('projects.mountainDog.approach') }}</li>
+                <li><strong>{{ t('projects.mountainDog.labels.stack') }}</strong> {{ t('projects.mountainDog.stack') }}</li>
+                <li class="tnum"><strong>{{ t('projects.mountainDog.labels.outcome') }}</strong> {{ t('projects.mountainDog.outcome') }}</li>
+              </ul>
+              <p class="stage-live-note">{{ t('projects.mountainDog.livePrompt') }}</p>
+              <a
+                href="https://indie-dev-fayang.com/mountaindog/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary stage-cta"
+              >
+                {{ t('projects.mountainDog.visitSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+              </a>
+            </div>
+
+            <div
+              v-else
+              id="work-panel-vue3Rebuild"
+              role="tabpanel"
+              aria-labelledby="work-tab-vue3Rebuild"
+              class="stage-panel stage-spec-sheet"
+            >
+              <p class="stage-status tnum">{{ t('experience.period') }} · {{ t('experience.promotion') }}</p>
+              <h3 class="stage-heading">{{ t('experience.projectTitle') }}</h3>
+              <p class="stage-summary">{{ t('projects.vue3Rebuild.summary') }}</p>
+              <ul class="stage-spec-list">
+                <li><strong>{{ t('experience.labels.delivery') }}</strong> {{ t('resume.project.delivery') }}</li>
+                <li><strong>{{ t('experience.labels.requirements') }}</strong> {{ t('resume.project.requirements') }}</li>
+              </ul>
+              <NavigationLink :to="{ path: '/', hash: '#experience' }" class="stage-jump-link">
+                {{ t('projects.vue3Rebuild.readFull') }}
+              </NavigationLink>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete specifications for both personal projects remain scannable by scroll alone. -->
+        <div class="projects-catalog">
+          <div data-reveal>
+            <PersonalProject project="scratchTicketBoard" :heading-level="3" />
+          </div>
+          <div data-reveal data-reveal-delay="1">
+            <PersonalProject project="mountainDog" :heading-level="3" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience & Cross-Functional Collaboration -->
+    <section id="experience" class="section-block" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 id="experience-heading" class="section-title">{{ t('experience.heading') }}</h2>
+        </div>
+        <div data-reveal data-reveal-delay="1">
+          <WorkExperience :heading-level="3" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills & Real Project Proof -->
+    <section id="skills" class="section-block" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 id="skills-heading" class="section-title">{{ t('skills.heading') }}</h2>
+          <p class="section-subtitle">{{ t('skills.subtitle') }}</p>
+        </div>
+
+        <div data-reveal data-reveal-delay="1">
+          <SkillGrid />
+        </div>
+
+        <div class="skills-evidence">
+          <h3 class="subsection-title" data-reveal>{{ t('skills.proof.heading') }}</h3>
+          <div class="proof-list">
+            <div class="proof-row" data-reveal>
+              <p class="proof-name">{{ t('skills.proof.vueTitle') }}</p>
+              <p class="proof-detail">{{ t('skills.proof.vueDetail') }}</p>
+              <NavigationLink :to="{ path: '/', hash: '#experience' }" id="work-evidence-link" class="proof-link">
+                {{ t('skills.proof.vueLink') }}
+              </NavigationLink>
+            </div>
+
+            <div class="proof-row" data-reveal data-reveal-delay="1">
+              <p class="proof-name">{{ t('skills.proof.toolTitle') }}</p>
+              <p class="proof-detail">{{ t('skills.proof.toolDetail') }}</p>
+              <NavigationLink :to="{ path: '/', hash: '#scratch-ticket-board' }" id="tool-evidence-link" class="proof-link">
+                {{ t('skills.proof.toolLink') }}
+              </NavigationLink>
+            </div>
+
+            <div class="proof-row" data-reveal data-reveal-delay="2">
+              <p class="proof-name">{{ t('skills.proof.appTitle') }}</p>
+              <p class="proof-detail">{{ t('skills.proof.appDetail') }}</p>
+              <a
+                href="https://indie-dev-fayang.com/mountaindog/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="proof-link"
+              >
+                {{ t('skills.proof.appLink') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="beyond-band" data-reveal>
+          <h3 class="subsection-title">{{ t('skills.beyond.heading') }}</h3>
+          <ul class="beyond-list">
+            <li v-for="key in beyondKeys" :key="key">{{ t(`skills.beyond.${key}`) }}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Taipei Work Conditions -->
+    <section id="contact" class="section-block contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-band">
+          <div class="contact-primary" data-reveal>
+            <h2 id="contact-heading" class="section-title">{{ t('contact.heading') }}</h2>
+            <p class="contact-lead">{{ t('contact.lead') }}</p>
+
+            <div class="contact-actions">
+              <QuickContact
+                id="quick-contact-btn"
+                email="york870198@gmail.com"
+                label="york870198@gmail.com"
+                variant="primary"
+              />
+              <NavigationLink to="/resume" class="contact-resume-link">
+                {{ t('contact.resumeLink') }}
+              </NavigationLink>
+            </div>
+
+            <ul class="social-list">
+              <li v-for="link in socialLinks" :key="link.id">
+                <a
+                  :href="link.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-item"
+                >
+                  <span class="social-name">{{ link.name }}</span>
+                  <span class="social-desc">{{ t(link.descKey) }}</span>
+                  <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <dl class="conditions-list" data-reveal data-reveal-delay="1">
+            <div class="condition-row">
+              <dt>{{ t('contact.conditions.locationLabel') }}</dt>
+              <dd>{{ t('contact.conditions.locationValue') }}</dd>
+            </div>
+            <div class="condition-row">
+              <dt>{{ t('contact.conditions.modeLabel') }}</dt>
+              <dd>{{ t('contact.conditions.modeValue') }}</dd>
+            </div>
+            <div class="condition-row">
+              <dt>{{ t('contact.conditions.commuteLabel') }}</dt>
+              <dd>{{ t('contact.conditions.commuteValue') }}</dd>
+            </div>
+            <div class="condition-row">
+              <dt>{{ t('contact.conditions.remoteLabel') }}</dt>
+              <dd>{{ t('contact.conditions.remoteValue') }}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
+
 <style scoped>
-.home-page { padding: 1.5rem 0 4rem; }
-.home-container { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-.hero-section { --border-focus: var(--text-inverse); position: sticky; top: calc(var(--navbar-height) + 1.5rem); background: var(--accent-primary); color: var(--text-inverse); padding: clamp(1.5rem, 3.5vw, 3.5rem); min-height: 680px; display: flex; flex-direction: column; }
-.hero-title { color: inherit; font-weight: 500; }
-.hero-intro { display: block; font-size: clamp(1.75rem, 2.8vw, 2.6rem); line-height: 1.04; letter-spacing: -.055em; }
-.hero-name { display: block; font-size: clamp(7rem, 16vw, 15rem); line-height: 1.1; letter-spacing: -.085em; margin: 1rem 0; }
-.hero-description { font-size: 1.05rem; max-width: 100%; line-height: 1.8; }
-.hero-resume { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 1.75rem; padding: .8rem 1.1rem; min-height: 48px; background: var(--text-inverse); color: var(--accent-primary); width: fit-content; transition: transform .2s; }
-.hero-resume:hover { transform: translateY(-3px); }
-.hero-preview { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: auto; padding-top: 3rem; }
-.preview-word { font-size: clamp(2rem, 3vw, 3rem); letter-spacing: -.055em; animation: preview-enter .3s ease both; }
-.index-label { display: flex; justify-content: space-between; font-size: 1rem; padding: .5rem 0 1.25rem; color: var(--text-secondary); }
-.dimension-card { display: grid; grid-template-columns: 1fr 36px; align-items: center; gap: 1rem; padding: 1.6rem 1.25rem; margin-inline: -1.25rem; transition: background .22s, transform .22s; }
-.dimension-card:hover, .dimension-card:focus-visible { background: var(--bg-secondary); transform: translateX(4px); }
-.dimension-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; }
-.dimension-tag { font-size: clamp(2rem, 3.5vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -.055em; }
-.dimension-title { font-size: 1rem; font-weight: 500; }
-.dimension-subtitle { font-size: 1rem; line-height: 1.8; margin-top: .75rem; color: var(--text-secondary); }
-.explore-arrow { display: grid; place-items: center; width: 36px; height: 36px; background: var(--bg-secondary); font-size: 20px; transition: transform .22s; }
-.dimension-card:hover .explore-arrow { transform: rotate(45deg); background: var(--accent-primary); color: var(--text-inverse); }
-/* The 680px hero needs ~784px to stay pinned below the navbar; shorter screens let it scroll. */
-@media(max-height: 790px) { .hero-section { position: static; } }
-@keyframes preview-enter { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media(prefers-reduced-motion: no-preference) {
-  .hero-title, .hero-description, .hero-resume { animation: preview-enter .65s both; }
-  .hero-description { animation-delay: .1s; }
-  .hero-resume { animation-delay: .2s; }
-  .dimension-copy { animation: preview-enter .6s both; }
-  .dimension-card:nth-child(3) .dimension-copy { animation-delay: .08s; }
-  .dimension-card:nth-child(4) .dimension-copy { animation-delay: .16s; }
-  .dimension-card:nth-child(5) .dimension-copy { animation-delay: .24s; }
-  .dimension-card:nth-child(6) .dimension-copy { animation-delay: .32s; }
-  .dimension-card:nth-child(7) .dimension-copy { animation-delay: .4s; }
+.home-page {
+  padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
-@media(max-width: 800px) {
-  .home-container { grid-template-columns: 1fr; gap: 2rem; }
-  .hero-section { position: static; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .hero-title { grid-row: span 2; }
-  .hero-intro { font-size: 2rem; }
-  .hero-name { font-size: clamp(7rem, 22vw, 12rem); margin: .6rem 0 0; }
-  .hero-description { align-self: end; }
-  .hero-resume { align-self: start; margin-top: 0; }
-  .hero-preview { grid-column: 1 / -1; padding-top: .5rem; }
-  .dimension-card { padding-block: 1.5rem; }
+
+/* First Viewport: Monumental Identity Header + 4-Column Specification Ledger */
+.hero-band {
+  padding-top: clamp(1.5rem, 3vw, 2.75rem);
 }
-@media(max-width: 480px) {
-  .home-page { padding-top: .75rem; }
-  .hero-section { display: flex; padding: 1.5rem; gap: 0; }
-  .hero-intro br { display: none; }
-  .hero-intro { font-size: 1.75rem; }
-  .hero-name { font-size: 8.5rem; margin: .5rem 0 1rem; }
-  .hero-description { align-self: auto; max-width: none; }
-  .hero-resume { margin-top: 1.25rem; }
-  .hero-preview { padding-top: 1.5rem; }
-  .dimension-card { margin-inline: 0; padding-inline: 0; }
-  .dimension-card:hover { transform: none; }
+
+.hero-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: end;
+}
+
+.hero-name {
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-bottom: 0.35rem;
+}
+
+.hero-role {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-secondary);
+}
+
+.hero-summary {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--text-primary);
+  max-width: 56ch;
+}
+
+.hero-mobile-cta {
+  display: none;
+  margin-top: 0.35rem;
+}
+
+.spec-ledger {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--bg-surface);
+}
+
+.spec-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 1.15rem 1.35rem;
+  background: var(--bg-surface);
+}
+
+.spec-label {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.spec-value {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+/* Selected Work Asymmetric 38/62 Interactive Stage */
+.projects-section {
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.work-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.39fr) minmax(0, 0.61fr);
+  gap: clamp(1.5rem, 3.2vw, 3rem);
+  align-items: start;
+}
+
+.work-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  width: 100%;
+  min-height: 74px;
+  padding: 1.15rem 1.25rem;
+  text-align: left;
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: var(--radius-control);
+}
+
+.ledger-row:hover {
+  background: var(--bg-surface);
+}
+
+.ledger-row.is-active {
+  background: var(--bg-surface-strong);
+}
+
+.ledger-indicator {
+  width: 11px;
+  height: 11px;
+  margin-top: 0.42rem;
+  background: var(--bg-surface-strong);
+  transition: background-color var(--transition-fast);
+}
+
+.ledger-row.is-active .ledger-indicator {
+  background: var(--accent-primary);
+}
+
+.ledger-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.ledger-title {
+  font-size: var(--text-lead);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.ledger-meta {
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.stage-viewport {
+  min-width: 0;
+}
+
+.stage-panel {
+  animation: panel-swap 240ms var(--ease-out) both;
+}
+
+@keyframes panel-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-figure {
+  margin: 0;
+}
+
+.stage-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+}
+
+.stage-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.85rem;
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.stage-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.15rem;
+}
+
+.stage-link,
+.stage-jump-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.stage-link:hover,
+.stage-jump-link:hover {
+  color: var(--accent-text);
+}
+
+.stage-spec-sheet {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.stage-status {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.stage-heading {
+  font-size: var(--text-lead);
+}
+
+.stage-summary {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--text-primary);
+  max-width: 58ch;
+}
+
+.stage-spec-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.stage-spec-list li {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.stage-spec-list strong {
+  color: var(--text-primary);
+}
+
+.stage-live-note {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.stage-cta {
+  margin-top: 0.25rem;
+}
+
+.projects-catalog {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* General Section Rhythm */
+.section-block + .section-block {
+  margin-top: clamp(5rem, 9vw, 8.5rem);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.section-title {
+  font-size: var(--text-heading);
+  letter-spacing: -0.025em;
+}
+
+.section-subtitle {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 64ch;
+}
+
+.subsection-title {
+  font-size: var(--text-lead);
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+
+/* Skills Proof & Beyond */
+.skills-evidence {
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.proof-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.proof-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.28fr) minmax(0, 0.54fr) auto;
+  gap: 0.75rem 1.75rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-surface);
+}
+
+.proof-name {
+  font-weight: 700;
+  font-size: var(--text-body);
+  color: var(--text-primary);
+}
+
+.proof-detail {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.proof-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.beyond-band {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding: 1.75rem;
+  background: var(--bg-surface);
+}
+
+.beyond-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 2rem;
+}
+
+.beyond-list li {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Contact Closing Band */
+.contact-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  background: var(--bg-surface);
+}
+
+.contact-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-lead {
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 52ch;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.contact-resume-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.contact-resume-link:hover {
+  color: var(--accent-text);
+}
+
+.social-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.social-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  background: var(--bg-primary);
+}
+
+.social-item:hover {
+  background: var(--bg-surface-strong);
+}
+
+.social-name {
+  font-weight: 700;
+  font-size: var(--text-body);
+  color: var(--text-primary);
+}
+
+.social-desc {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+}
+
+.conditions-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+}
+
+.condition-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-primary);
+}
+
+.condition-row dt {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.condition-row dd {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+@media (max-width: 1040px) {
+  .spec-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .work-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .proof-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .contact-band {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-mobile-cta {
+    display: block;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .beyond-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .spec-ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-cell {
+    padding: 0.9rem 1rem;
+  }
+
+  .ledger-row {
+    padding: 0.95rem 1rem;
+  }
 }
 </style>

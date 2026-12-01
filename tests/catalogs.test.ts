@@ -12,14 +12,14 @@ function messageKeys(group: object, prefix = ''): string[] {
 
 describe('approved bilingual content', () => {
   it('preserves employment dates when month names are localized', () => {
-    expect(zhTW.when.previousRole.highlight).toBe('2021 年 12 月–2026 年 5 月')
-    expect(en.when.previousRole.highlight).toBe('Dec 2021–May 2026')
+    expect(zhTW.experience.period).toBe('2021 年 12 月–2026 年 5 月')
+    expect(en.experience.period).toBe('Dec 2021–May 2026')
   })
 
   it.each(['zh-TW', 'en'] as const)('compiles every %s message without exposing message syntax', locale => {
     i18n.global.locale.value = locale
     for (const key of messageKeys(zhTW)) {
-      const text = i18n.global.t(key, { email: 'fay@example.com', vue: 'Vue 3', react: 'React', location: '(Taipei, Taiwan)' })
+      const text = i18n.global.t(key, { email: 'fay@example.com', year: 2026 })
       expect(text).not.toBe(key)
       expect(text).not.toMatch(/[{}]/)
     }
@@ -27,16 +27,17 @@ describe('approved bilingual content', () => {
 
   // Mountain Dog is still in closed testing; change only once it is public on Google Play.
   it('describes Mountain Dog as in closed testing, not launched', () => {
-    expect(zhTW.when.personalProject.period).toContain('Google Play 封閉測試中')
-    expect(en.when.personalProject.period).toContain('In Google Play closed testing')
+    expect(zhTW.projects.mountainDog.period).toContain('Google Play 封閉測試中')
+    expect(en.projects.mountainDog.period).toContain('In Google Play closed testing')
   })
 
-  it('retains approved English wording and the updated Resume vocabulary', () => {
-    expect(en.who.identity.design).toContain('design systems')
-    expect(en.what.beyondFrontend.flutter).toBe('Used on a project in my previous role.')
-    expect(en.where.social.linkedin).toBe('Professional experience and connections.')
-    expect(en.how.website.scope).toBe('I defined the website’s purpose, target devices, technologies, and deployment approach, and used specifications to guide AI-assisted implementation.')
-    expect(en.resume).not.toHaveProperty('who')
-    expect(zhTW.resume).not.toHaveProperty('who')
+  it('retains approved English wording and omits retired 5W1H / Plurk keys', () => {
+    expect(en.hero.summary).toContain('design systems')
+    expect(en.resume.concise.flutter).toBe('Used on a project in my previous role.')
+    expect(en.contact.links.linkedin).toBe('Professional experience and connections.')
+    expect(en.contact.links).not.toHaveProperty('plurk')
+    expect(zhTW.contact.links).not.toHaveProperty('plurk')
+    expect(en).not.toHaveProperty('who')
+    expect(en).not.toHaveProperty('why')
   })
 })

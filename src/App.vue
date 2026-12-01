@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { nextTick, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Navbar from '@/components/Navbar.vue'
+import NavigationLink from '@/components/NavigationLink.vue'
 
 const route = useRoute()
 watch(() => route.path, async () => {
@@ -11,26 +12,25 @@ watch(() => route.path, async () => {
   heading?.setAttribute('tabindex', '-1')
   heading?.focus({ preventScroll: true })
 }, { flush: 'post' })
+
 const { t } = useI18n({ useScope: 'global' })
 </script>
 
 <template>
   <div class="app-layout">
     <a class="skip-link" href="#main-content">{{ t('common.skipToContent') }}</a>
-    <!-- 常駐導覽列 -->
     <Navbar />
 
-    <!-- 頁面內容容器 -->
     <main id="main-content" class="main-content" tabindex="-1">
       <router-view />
     </main>
 
-    <!-- 頁尾 -->
     <footer class="app-footer">
       <div class="container footer-container">
         <p class="footer-text">
           {{ t('common.footer', { year: new Date().getFullYear() }) }}
         </p>
+        <NavigationLink to="/resume" class="footer-link">{{ t('hero.viewResume') }}</NavigationLink>
       </div>
     </footer>
   </div>
@@ -49,23 +49,36 @@ const { t } = useI18n({ useScope: 'global' })
   flex-direction: column;
 }
 
-/* Footer */
 .app-footer {
-  
-  padding: 1.75rem 0;
   margin-top: auto;
-  background: var(--bg-secondary);
+  padding: 2rem 0;
+  background: var(--bg-surface);
 }
 
 .footer-container {
   display: flex;
-  justify-content: flex-start;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
+  gap: 0.75rem 1.5rem;
 }
 
 .footer-text {
-  color: var(--text-muted);
-  font-size: 0.88rem;
-  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.footer-link:hover {
+  color: var(--accent-text);
 }
 </style>

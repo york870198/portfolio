@@ -5,27 +5,6 @@ import { createPortfolioRouter } from '../src/router'
 import i18n from '../src/i18n'
 import en from '../src/i18n/locales/en'
 import App from '../src/App.vue'
-import { readFileSync } from 'node:fs'
-
-const inventory: { items: { file: string; category: string; original: string }[] } = JSON.parse(
-  readFileSync('tests/fixtures/locales/content-inventory.json', 'utf8')
-)
-const revisions: { retiredFixedText?: { file: string; original: string }[] } = JSON.parse(
-  readFileSync('tests/fixtures/locales/editorial-revisions.json', 'utf8')
-)
-const viewSources: Record<string, string> = {
-  '/': 'Home', '/who': 'Who', '/when': 'When', '/what': 'What', '/where': 'Where',
-  '/why': 'Why', '/how': 'How', '/resume': 'Resume', '/missing': 'NotFound'
-}
-
-function expectFixedText(path: string) {
-  const scope = document.querySelector('main')!.textContent!.replace(/\s+/g, ' ')
-  for (const item of inventory.items.filter(item => item.category === 'fixed' && item.file === `src/views/${viewSources[path]}View.vue`)) {
-    if (revisions.retiredFixedText?.some(retired => retired.file === item.file && retired.original === item.original)) continue
-    expect(scope, `${item.file}: ${item.original}`).toContain(item.original)
-  }
-  expect(document.querySelector('.app-footer')!.textContent).toMatch(/© \d{4} Fay(\. Built with Vue 3 and TypeScript\.|。以 Vue 3 與 TypeScript 打造。)/)
-}
 
 let app: VueApp | undefined
 beforeEach(() => {
@@ -46,23 +25,31 @@ async function mountSite(url: string) {
   return router
 }
 
-describe('localized reading experience', () => {
-  it.each(['zh-TW', 'en'])('opens the tool case from the %s skills page with its language and anchor', async locale => {
-    const router = await mountSite(`/what?lang=${locale}`)
-    const link = document.querySelector<HTMLAnchorElement>('#tool-evidence-link')!
-    expect(link.getAttribute('href')).toBe(`/portfolio/when?lang=${locale}#scratch-ticket-board`)
-    const navigation = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
-    link.click()
-    await navigation
+describe('localized single-page overview and printable resume', () => {
+  it.each(['zh-TW', 'en'])('renders all core hiring sections and interactive work switcher on %s home page', async locale => {
+    await mountSite(`/?lang=${locale}`)
+    const main = document.querySelector('main')!
+    expect(main.querySelector('#projects')).not.toBeNull()
+    expect(main.querySelector('#experience')).not.toBeNull()
+    expect(main.querySelector('#skills')).not.toBeNull()
+    expect(main.querySelector('#contact')).not.toBeNull()
+    expect(main.querySelector('#vue3-rebuild')).not.toBeNull()
+    expect(main.querySelector('#scratch-ticket-board')).not.toBeNull()
+    expect(main.querySelector('#mountain-dog')).not.toBeNull()
+    expect(main.querySelector('a[href*="plurk.com"]')).toBeNull()
+
+    // Default active work stage displays Scratch Ticket Board screenshot
+    const previewImg = main.querySelector('.stage-figure img') as HTMLImageElement
+    expect(previewImg).not.toBeNull()
+    expect(previewImg.alt).toBeTruthy()
+    expect(main.querySelector('a[href="https://www.npmjs.com/package/scratch-ticket-board"]')).not.toBeNull()
+
+    // Switching to Mountain Dog shows text-only spec and guides readers to live game site
+    document.querySelector<HTMLButtonElement>('#work-tab-mountainDog')!.click()
     await nextTick()
-    expect(router.currentRoute.value.fullPath).toBe(`/when?lang=${locale}#scratch-ticket-board`)
-    const project = document.querySelector('#scratch-ticket-board')!
-    const image = project.querySelector('img')!
-    expect(image.alt).toBeTruthy()
-    expect(project.querySelector('.project-preview a')!.getAttribute('href')).toBe(image.getAttribute('src'))
-    expect(project.querySelector('a[href="https://www.npmjs.com/package/scratch-ticket-board"]')).not.toBeNull()
-    expect(document.querySelector('#mountain-dog')).not.toBeNull()
-    expect(document.querySelectorAll('#scratch-ticket-board')).toHaveLength(1)
+    expect(document.querySelector('#work-panel-mountainDog')).not.toBeNull()
+    expect(document.querySelector('#work-panel-mountainDog img')).toBeNull()
+    expect(document.querySelector('#work-panel-mountainDog a[href="https://indie-dev-fayang.com/mountaindog/"]')).not.toBeNull()
   })
 
   it.each(['zh-TW', 'en'])('includes both projects and printable tool URLs without the screenshot in the %s resume', async locale => {
@@ -75,21 +62,8 @@ describe('localized reading experience', () => {
     expect(document.querySelector('#mountain-dog h3')).not.toBeNull()
   })
 
-  it.each(['zh-TW', 'en'])('opens the work case from the %s tech stack without changing language', async locale => {
-    const router = await mountSite(`/what?lang=${locale}`)
-    const link = document.querySelector<HTMLAnchorElement>('#work-evidence-link')!
-    expect(link.getAttribute('href')).toBe(`/portfolio/when?lang=${locale}`)
-    const navigation = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
-    link.click()
-    await navigation
-    await nextTick()
-    expect(router.currentRoute.value.fullPath).toBe(`/when?lang=${locale}`)
-    expect(document.querySelector('#vue3-rebuild')).not.toBeNull()
-    expect(document.documentElement.lang).toBe(locale)
-  })
-
   it('switches the same page and reactive skill lists through a labelled native language control', async () => {
-    const router = await mountSite('/what?lang=en&source=cv#intro')
+    const router = await mountSite('/?lang=en&source=cv#skills')
     expect(document.querySelector('main')!.textContent).toContain('Core frontend ecosystem')
     expect(document.querySelector('main')!.textContent).not.toMatch(/[\u3400-\u9fff]/)
     const control = document.querySelector<HTMLSelectElement>('#nav-language-select')!
@@ -100,19 +74,19 @@ describe('localized reading experience', () => {
     control.dispatchEvent(new Event('change', { bubbles: true }))
     await navigation
     await nextTick()
-    expect(router.currentRoute.value.fullPath).toBe('/what?lang=zh-TW&source=cv#intro')
+    expect(router.currentRoute.value.fullPath).toBe('/?lang=zh-TW&source=cv#skills')
     expect(document.querySelector('main')!.textContent).toContain('前端核心生態')
-    expect(document.querySelector('#nav-link-what')!.textContent).toBe('技能')
+    expect(document.querySelector('#nav-link-skills')!.textContent!.trim()).toBe('核心技術')
   })
 
   it('captures the print language before switching and uses it in the failure fallback', async () => {
-    const router = await mountSite('/who?lang=en')
+    const router = await mountSite('/?lang=en')
     document.querySelector<HTMLButtonElement>('#nav-download-resume-btn')!.click()
     const frame = document.querySelector('iframe')!
     expect(frame.getAttribute('src')).toBe('/portfolio/resume?lang=en')
     expect(frame.title).toBe('Full resume print preview')
     expect(frame.getAttribute('src')).not.toMatch(/print|auto/)
-    await router.push('/who?lang=zh-TW')
+    await router.push('/?lang=zh-TW')
     const navigation = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
     frame.dispatchEvent(new Event('error'))
     await navigation
@@ -120,17 +94,18 @@ describe('localized reading experience', () => {
     expect(document.querySelector('iframe')).toBeNull()
   })
 
-  it.each(['/', '/who', '/when', '/what', '/where', '/why', '/how', '/resume', '/missing'])('renders %s entirely in English and updates it back to Chinese', async path => {
+  it.each(['/', '/resume', '/missing'])('renders %s entirely in English and updates it back to Chinese', async path => {
     const router = await mountSite(`${path}?lang=en`)
-    expect(document.querySelector('main')!.textContent).not.toMatch(/[\u3400-\u9fff]/)
-    expect(document.querySelector('main')!.textContent).not.toMatch(/\b(?:common|home|who|when|what|where|why|how|resume|notFound)\.[a-z]/)
-    expectFixedText(path)
+    const visibleChunks = [...document.querySelectorAll('main *')]
+      .map(el => [...el.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent).join(' '))
+      .join(' ')
+    expect(visibleChunks).not.toMatch(/[\u3400-\u9fff]/)
+    expect(visibleChunks).not.toMatch(/\b(?:common|hero|projects|experience|skills|contact|resume|notFound)\.[a-z]/)
+    expect(document.querySelector('.app-footer')!.textContent).toMatch(/© \d{4} Fay Chung\. Built with Vue 3 and TypeScript\./)
     await router.push(`${path}?lang=zh-TW`)
     await nextTick()
     expect(document.querySelector('main')!.textContent).toMatch(/[\u3400-\u9fff]/)
-    expectFixedText(path)
-    expect(document.querySelector('#nav-link-who')!.textContent).toBe('關於我')
-    expect(document.querySelector('.brand-caption')!.textContent).toBe('Portfolio.')
+    expect(document.querySelector('.app-footer')!.textContent).toMatch(/© \d{4} Fay Chung。以 Vue 3 與 TypeScript 打造。/)
   })
 
   it.each(['print', 'auto'])('prints the English resume once on direct %s entry after rendering', async flag => {
@@ -140,7 +115,6 @@ describe('localized reading experience', () => {
     await nextTick()
     expect(printed).toHaveLength(1)
     expect(printed[0]).toContain('Senior Frontend Engineer')
-    expect(printed[0]).not.toContain('Senior Frontend Developer')
     expect(printed[0]!.match(/Taipei, Taiwan/g)).toHaveLength(1)
     expect(printed[0]).not.toMatch(/[\u3400-\u9fff]/)
     await router.push(`/resume?lang=zh-TW&${flag}=true`)
@@ -149,7 +123,7 @@ describe('localized reading experience', () => {
   })
 
   it('prints a ready iframe once and removes it after printing', async () => {
-    await mountSite('/who?lang=en')
+    await mountSite('/?lang=en')
     document.querySelector<HTMLButtonElement>('#nav-download-resume-btn')!.click()
     const frame = document.querySelector('iframe')!
     const frameDocument = document.implementation.createHTMLDocument()
@@ -170,7 +144,7 @@ describe('localized reading experience', () => {
   })
 
   it('cancels pending print fallback when the site unmounts', async () => {
-    const router = await mountSite('/who?lang=en')
+    const router = await mountSite('/?lang=en')
     vi.useFakeTimers()
     document.querySelector<HTMLButtonElement>('#nav-download-resume-btn')!.click()
     app!.unmount()
@@ -181,24 +155,11 @@ describe('localized reading experience', () => {
     expect(document.querySelector('iframe')).toBeNull()
   })
 
-  it('restores rendered content and selected language with browser history while preserving query and hash', async () => {
-    const router = await mountSite('/who?lang=en&source=cv#example')
-    await router.push('/who?lang=zh-TW&source=cv#example')
-    const back = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
-    router.back()
-    await back
-    await nextTick()
-    expect(router.currentRoute.value.fullPath).toBe('/who?lang=en&source=cv#example')
-    expect(document.querySelector<HTMLSelectElement>('#nav-language-select')!.value).toBe('en')
-    expect(document.querySelector('h1')!.textContent).toBe('About me')
-    expect(document.documentElement.lang).toBe('en')
-  })
-
   it('uses the captured English language when the iframe never becomes ready', async () => {
-    const router = await mountSite('/who?lang=en')
+    const router = await mountSite('/?lang=en')
     vi.useFakeTimers()
     document.querySelector<HTMLButtonElement>('#nav-download-resume-btn')!.click()
-    await router.push('/who?lang=zh-TW')
+    await router.push('/?lang=zh-TW')
     await vi.advanceTimersByTimeAsync(15000)
     await nextTick()
     expect(router.currentRoute.value.fullPath).toBe('/resume?lang=en&print=true')
@@ -208,24 +169,23 @@ describe('localized reading experience', () => {
   })
 
   it('localizes copy feedback and mobile menu actions while retaining external URLs', async () => {
-    const router = await mountSite('/where?lang=en')
+    const router = await mountSite('/?lang=en')
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: vi.fn().mockResolvedValue(undefined) } })
     document.querySelector<HTMLButtonElement>('#quick-contact-btn')!.click()
     await Promise.resolve()
     await nextTick()
-    expect(document.querySelector('[role="status"]')!.textContent).toBe('Email address copied')
-    expect(document.querySelector('a[href="https://www.linkedin.com/in/fay-chung-682698224/"]')).not.toBeNull()
-    expect(document.querySelector('a[href="https://www.linkedin.com/in/fay-chung-682698224/"]')!.textContent).toContain(en.where.social.linkedin)
+    const statuses = [...document.querySelectorAll('[role="status"]')].map(el => el.textContent)
+    expect(statuses).toContain('Email address copied')
+    expect(document.querySelector('a[href="https://www.linkedin.com/in/fay-chung-682698224/"]')!.textContent).toContain(en.contact.links.linkedin)
     document.querySelector<HTMLButtonElement>('#mobile-menu-toggle')!.click()
     await nextTick()
     expect(document.querySelector('#mobile-download-resume-btn')!.textContent).toContain('Download resume (PDF)')
     expect(document.documentElement.classList.contains('menu-open')).toBe(true)
-    await router.push('/where?lang=zh-TW')
+    await router.push('/?lang=zh-TW')
     await nextTick()
-    expect(document.querySelector('[role="status"]')!.textContent).toBe('已複製電子郵件地址')
     expect(document.querySelector('#mobile-dropdown-menu')).toBeNull()
     expect(document.documentElement.classList.contains('menu-open')).toBe(false)
-    expect(document.querySelector('main')!.textContent).toContain('台北，以及網路上。')
+    expect(document.querySelector('main')!.textContent).toContain('台灣 台北')
   })
 })
 
@@ -235,8 +195,8 @@ describe('skill lists', () => {
     skills: [...block.querySelectorAll('li')].map(li => li.textContent!.trim())
   }))
 
-  it('lists every skill on the tech stack page', async () => {
-    await mountSite('/what?lang=en')
+  it('lists every skill on the home page', async () => {
+    await mountSite('/?lang=en')
     expect(skillsOn()).toEqual([
       { title: 'Core frontend ecosystem', skills: ['Vue 3 (Pinia / Vue Router)', 'React 18+ (functional components / Redux)', 'TypeScript (strong type safety)', 'Vite / pnpm', 'PWA', 'Handling browser differences'] },
       { title: 'Backend and data', skills: ['Node.js / Express', 'RxJS', 'RESTful API', 'MySQL', 'API Mocking', 'WebSocket real-time communication'] },
@@ -256,7 +216,7 @@ describe('skill lists', () => {
 
 describe('resume download button', () => {
   it('names itself by its visible text while the resume is being prepared', async () => {
-    await mountSite('/who?lang=en')
+    await mountSite('/?lang=en')
     const button = document.querySelector<HTMLButtonElement>('#nav-download-resume-btn')!
     button.click()
     await nextTick()

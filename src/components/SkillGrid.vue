@@ -1,38 +1,38 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
-// One list for the tech stack page and the resume; `extended` skills only appear on the full page.
+// One shared catalog for the homepage skills section and the printable resume.
 const skillCategories = [
   {
     id: 'frontend',
-    nameKey: 'what.skills.frontend.title',
+    nameKey: 'skills.categories.frontend.title',
     skills: [
       { id: 'vue', label: 'Vue 3 (Pinia / Vue Router)' },
       { id: 'react', label: 'React 18+ (functional components / Redux)' },
-      { id: 'typescript', messageKey: 'what.skills.frontend.typescript' },
+      { id: 'typescript', messageKey: 'skills.categories.frontend.typescript' },
       { id: 'vite', label: 'Vite / pnpm' },
       { id: 'pwa', label: 'PWA', extended: true },
-      { id: 'browserCompatibility', messageKey: 'what.skills.frontend.browserCompatibility', extended: true }
+      { id: 'browserCompatibility', messageKey: 'skills.categories.frontend.browserCompatibility', extended: true }
     ]
   },
   {
     id: 'backend',
-    nameKey: 'what.skills.backend.title',
+    nameKey: 'skills.categories.backend.title',
     skills: [
       { id: 'node', label: 'Node.js / Express' },
       { id: 'rxjs', label: 'RxJS' },
       { id: 'rest', label: 'RESTful API' },
       { id: 'mysql', label: 'MySQL' },
       { id: 'mocking', label: 'API Mocking' },
-      { id: 'websocket', messageKey: 'what.skills.backend.websocket', extended: true }
+      { id: 'websocket', messageKey: 'skills.categories.backend.websocket', extended: true }
     ]
   },
   {
     id: 'design',
-    nameKey: 'what.skills.design.title',
+    nameKey: 'skills.categories.design.title',
     skills: [
-      { id: 'figma', messageKey: 'what.skills.design.figma' },
-      { id: 'responsive', messageKey: 'what.skills.design.responsive' },
+      { id: 'figma', messageKey: 'skills.categories.design.figma' },
+      { id: 'responsive', messageKey: 'skills.categories.design.responsive' },
       { id: 'ci', label: 'CI/CD (GitHub Actions / GitHub Pages)' },
       { id: 'vitest', label: 'Vitest' }
     ]
@@ -48,7 +48,11 @@ const { t } = useI18n({ useScope: 'global' })
     <div v-for="cat in skillCategories" :key="cat.id" class="skill-category-block">
       <h3 class="category-title">{{ t(cat.nameKey) }}</h3>
       <ul class="skills-sublist">
-        <li v-for="item in cat.skills.filter(skill => !(props.compact && skill.extended))" :key="item.id" class="skill-li">
+        <li
+          v-for="item in cat.skills.filter(skill => !(props.compact && skill.extended))"
+          :key="item.id"
+          class="skill-li"
+        >
           {{ item.messageKey ? t(item.messageKey) : item.label }}
         </li>
       </ul>
@@ -57,9 +61,58 @@ const { t } = useI18n({ useScope: 'global' })
 </template>
 
 <style scoped>
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.25rem; margin-top: .5rem; }
-.skill-category-block { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; background: var(--bg-secondary); }
-.category-title { padding-bottom: .45rem; font-size: 1.05rem; font-weight: 600; color: var(--accent-primary); }
-.skills-sublist { display: flex; flex-direction: column; gap: .5rem; list-style: none; }
-.skill-li { font-size: 1rem; line-height: 1.5; color: var(--text-secondary); }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.skill-category-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.category-title {
+  font-size: var(--text-lead);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.skills-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.skill-li {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 800px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media print {
+  .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+  }
+
+  .skill-category-block {
+    padding: 0.85rem !important;
+    border: 1px solid var(--border-print) !important; /* taste-skill-ignore */
+    background: #ffffff !important;
+  }
+
+  .skill-li {
+    font-size: 0.9rem !important;
+  }
+}
 </style>

@@ -6,6 +6,7 @@ import { resolveLocale, switchLocaleTarget } from '@/i18n/locale'
 const { t } = useI18n({ useScope: 'global' })
 const route = useRoute()
 const router = useRouter()
+
 function changeLanguage(event: Event) {
   const language = resolveLocale((event.target as HTMLSelectElement).value)
   void router.push(switchLocaleTarget(route, language))
@@ -13,12 +14,32 @@ function changeLanguage(event: Event) {
 </script>
 
 <template>
-  <select id="nav-language-select" class="language-select" :aria-label="t('common.language.label')" :value="resolveLocale(route.query.lang)" @change="changeLanguage">
+  <select
+    id="nav-language-select"
+    class="language-select"
+    :aria-label="t('common.language.label')"
+    :value="resolveLocale(route.query.lang)"
+    @change="changeLanguage"
+  >
     <option value="zh-TW" lang="zh-TW">繁體中文</option>
     <option value="en" lang="en">English</option>
   </select>
 </template>
 
 <style scoped>
-.language-select { min-height: 44px; max-width: 115px; padding: .45rem .4rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); background: var(--bg-primary); font: 14px var(--font-sans); cursor: pointer; }
+.language-select {
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font: 500 0.875rem var(--font-sans);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.language-select:hover {
+  background: var(--bg-surface-strong);
+}
 </style>
