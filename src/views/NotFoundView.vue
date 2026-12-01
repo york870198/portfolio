@@ -30,7 +30,7 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .error-code {
-  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-size: var(--text-display);
   font-weight: 700;
   line-height: 1;
   color: var(--accent-text);
@@ -38,11 +38,11 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .error-title {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: var(--text-heading);
 }
 
 .error-desc {
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   color: var(--text-secondary);
   max-width: 52ch;
 }

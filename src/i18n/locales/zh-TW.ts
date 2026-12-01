@@ -89,13 +89,13 @@ export default {
         "approach": "開發方式：",
         "stack": "使用技術：",
         "outcome": "成果：",
-        "link": "遊戲網站："
+        "link": "遊戲網站：",
+        "liveScreens": "實機畫面："
       },
       "approach": "一人負責產品定義、架構決策與驗收，以規格、工票與架構決策紀錄（ADR）引導 AI coding agent 實作。",
       "stack": "TypeScript、Vite、Capacitor（Android）",
       "outcome": "4 天從第一個 commit 到送審 Google Play 封閉測試；記錄 12 份架構決策。",
-      "livePrompt": "本頁以規格摘要呈現；若想檢視遊戲實機畫面與完整介紹，請前往遊戲網站。",
-      "visitSite": "前往 Mountain Dog 遊戲網站查看畫面"
+      "visitSite": "前往遊戲網站查看"
     },
     "vue3Rebuild": {
       "title": "Vue 2 → Vue 3 產品重建",
@@ -127,11 +127,10 @@ export default {
   },
   "skills": {
     "heading": "核心技術與實證",
-    "subtitle": "主力技術皆對應實際商業產品或獨立交付專案，輔以跨領域設計協作與持續進修。",
+    "subtitle": "主力技術皆對應實際商業產品或獨立交付專案，並涵蓋跨平台應用開發經驗。",
     "categories": {
       "frontend": {
         "title": "前端核心生態",
-        "typescript": "TypeScript（強型別安全）",
         "browserCompatibility": "瀏覽器差異對策"
       },
       "backend": {
@@ -142,6 +141,9 @@ export default {
         "title": "UI/UX 與 QA",
         "figma": "Figma 協作",
         "responsive": "響應式排版（RWD）"
+      },
+      "other": {
+        "title": "跨平台與其他技術"
       }
     },
     "proof": {
@@ -155,14 +157,6 @@ export default {
       "appTitle": "Mountain Dog（Android）",
       "appDetail": "以 TypeScript、Vite 與 Capacitor 獨立封裝 Android 遊戲，透過規格與 12 份 ADR 引導實作並送審封閉測試。",
       "appLink": "前往遊戲網站"
-    },
-    "beyond": {
-      "heading": "進修與其他技術經驗",
-      "uxCourse": "Google UX Design Certificate：修習中，學習 UI/UX 設計以提升與設計師協作的能力。",
-      "tauri": "Tauri：目前用於開發中的個人專案。",
-      "flutter": "Flutter：曾用於前一份工作的專案。",
-      "capacitor": "Capacitor：用於個人專案 Mountain Dog（Android）。",
-      "python": "Python：大學時主要使用，近年較少接觸。"
     }
   },
   "contact": {
@@ -197,10 +191,6 @@ export default {
     "concise": {
       "location": "台灣 台北",
       "projectTitle": "個人專案",
-      "developmentTitle": "進修與補充經驗",
-      "uxCourse": "Google UX Design Certificate：修習中，學習 UI/UX 設計以提升與設計師協作的能力。",
-      "tauri": "目前用於開發中的個人專案。",
-      "flutter": "曾用於前一份工作的專案。",
       "workTitle": "工作條件",
       "work": "短期無搬遷規劃，偏好混合式辦公。通勤範圍為大台北地區大眾運輸與自行車可達的地點。",
       "remoteExperience": "具備遠端協作經驗，能與跨地點、跨時區的同事合作。"

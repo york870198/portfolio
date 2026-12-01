@@ -26,6 +26,39 @@ async function mountSite(url: string) {
 }
 
 describe('localized single-page overview and printable resume', () => {
+  it('supports vertical tab navigation, wraparound, and stable panel relationships', async () => {
+    await mountSite('/?lang=en')
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+    for (const tab of tabs) {
+      expect(document.getElementById(tab.getAttribute('aria-controls')!)).not.toBeNull()
+    }
+    tabs[0]!.focus()
+    for (const [key, index] of [['ArrowUp', 2], ['ArrowDown', 0], ['End', 2], ['Home', 0], ['ArrowDown', 1]] as const) {
+      document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+      await nextTick()
+      expect(document.activeElement).toBe(tabs[index])
+      expect(tabs.filter(tab => tab.tabIndex === 0)).toEqual([tabs[index]])
+      expect(tabs[index]!.getAttribute('aria-selected')).toBe('true')
+      const panels = [...document.querySelectorAll<HTMLElement>('[role="tabpanel"]')]
+      expect(panels.filter(panel => panel.getAttribute('aria-hidden') !== 'true').map(panel => panel.id))
+        .toEqual([tabs[index]!.getAttribute('aria-controls')])
+      expect(panels.filter(panel => panel.tabIndex === 0).map(panel => panel.id))
+        .toEqual([tabs[index]!.getAttribute('aria-controls')])
+    }
+  })
+
+  it.each(['zh-TW', 'en'])('prints from the mobile hero in one click in %s', async locale => {
+    const router = await mountSite(`/?lang=${locale}`)
+    const navigation = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
+    document.querySelector<HTMLAnchorElement>('.hero-mobile-cta a')!.click()
+    await navigation
+    await nextTick()
+    await nextTick()
+    expect(router.currentRoute.value.path).toBe('/resume')
+    expect(router.currentRoute.value.query).toEqual({ lang: locale, print: 'true' })
+    expect(window.print).toHaveBeenCalledOnce()
+  })
+
   it.each(['zh-TW', 'en'])('renders all core hiring sections and interactive work switcher on %s home page', async locale => {
     await mountSite(`/?lang=${locale}`)
     const main = document.querySelector('main')!
@@ -198,18 +231,20 @@ describe('skill lists', () => {
   it('lists every skill on the home page', async () => {
     await mountSite('/?lang=en')
     expect(skillsOn()).toEqual([
-      { title: 'Core frontend ecosystem', skills: ['Vue 3 (Pinia / Vue Router)', 'React 18+ (functional components / Redux)', 'TypeScript (strong type safety)', 'Vite / pnpm', 'PWA', 'Handling browser differences'] },
+      { title: 'Core frontend ecosystem', skills: ['Vue 3 (Pinia / Vue Router)', 'React 18+ (functional components / Redux)', 'TypeScript', 'Vite / pnpm', 'PWA', 'Handling browser differences'] },
       { title: 'Backend and data', skills: ['Node.js / Express', 'RxJS', 'RESTful API', 'MySQL', 'API Mocking', 'WebSocket real-time communication'] },
-      { title: 'UI/UX and QA', skills: ['Figma collaboration', 'Responsive layouts (RWD)', 'CI/CD (GitHub Actions / GitHub Pages)', 'Vitest'] }
+      { title: 'UI/UX and QA', skills: ['Figma collaboration', 'Responsive layouts (RWD)', 'CI/CD (GitHub Actions / GitHub Pages)', 'Vitest'] },
+      { title: 'Cross-platform & other', skills: ['Capacitor', 'Tauri', 'Flutter', 'Python'] }
     ])
   })
 
   it('keeps the resume to its shorter skill list', async () => {
     await mountSite('/resume?lang=en')
     expect(skillsOn()).toEqual([
-      { title: 'Core frontend ecosystem', skills: ['Vue 3 (Pinia / Vue Router)', 'React 18+ (functional components / Redux)', 'TypeScript (strong type safety)', 'Vite / pnpm'] },
+      { title: 'Core frontend ecosystem', skills: ['Vue 3 (Pinia / Vue Router)', 'React 18+ (functional components / Redux)', 'TypeScript', 'Vite / pnpm'] },
       { title: 'Backend and data', skills: ['Node.js / Express', 'RxJS', 'RESTful API', 'MySQL', 'API Mocking'] },
-      { title: 'UI/UX and QA', skills: ['Figma collaboration', 'Responsive layouts (RWD)', 'CI/CD (GitHub Actions / GitHub Pages)', 'Vitest'] }
+      { title: 'UI/UX and QA', skills: ['Figma collaboration', 'Responsive layouts (RWD)', 'CI/CD (GitHub Actions / GitHub Pages)', 'Vitest'] },
+      { title: 'Cross-platform & other', skills: ['Capacitor', 'Tauri', 'Flutter'] }
     ])
   })
 })

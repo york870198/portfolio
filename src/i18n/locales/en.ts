@@ -90,13 +90,13 @@ export default {
         "approach": "Approach:",
         "stack": "Stack:",
         "outcome": "Outcome:",
-        "link": "Game website:"
+        "link": "Game website:",
+        "liveScreens": "Live screens:"
       },
       "approach": "I owned product definition, architecture decisions, and acceptance, and guided an AI coding agent with specs, tickets, and architecture decision records (ADRs).",
       "stack": "TypeScript, Vite, Capacitor (Android)",
       "outcome": "Went from first commit to a Google Play closed-test submission in 4 days; documented 12 architecture decisions.",
-      "livePrompt": "Presented as a specification summary here; visit the game website to see live gameplay screens and full details.",
-      "visitSite": "Visit Mountain Dog website for live screens"
+      "visitSite": "View on the game website"
     },
     "vue3Rebuild": {
       "title": "Vue 2 → Vue 3 Product Rebuild",
@@ -128,11 +128,10 @@ export default {
   },
   "skills": {
     "heading": "Skills in Practice",
-    "subtitle": "Core technologies grounded in production delivery and shipped personal tools, supported by design-system collaboration.",
+    "subtitle": "Core technologies grounded in production delivery and shipped personal tools, alongside cross-platform development experience.",
     "categories": {
       "frontend": {
         "title": "Core frontend ecosystem",
-        "typescript": "TypeScript (strong type safety)",
         "browserCompatibility": "Handling browser differences"
       },
       "backend": {
@@ -143,6 +142,9 @@ export default {
         "title": "UI/UX and QA",
         "figma": "Figma collaboration",
         "responsive": "Responsive layouts (RWD)"
+      },
+      "other": {
+        "title": "Cross-platform & other"
       }
     },
     "proof": {
@@ -156,14 +158,6 @@ export default {
       "appTitle": "Mountain Dog (Android)",
       "appDetail": "Shipped an Android text-feeding game with TypeScript, Vite, and Capacitor, guided by specs and 12 ADRs through Google Play closed testing.",
       "appLink": "Visit game website"
-    },
-    "beyond": {
-      "heading": "Ongoing learning & additional experience",
-      "uxCourse": "Google UX Design Certificate: in progress, studying UI/UX design to improve collaboration with designers.",
-      "tauri": "Tauri: currently using it for a personal project in development.",
-      "flutter": "Flutter: used on a project in my previous role.",
-      "capacitor": "Capacitor: used for my personal project Mountain Dog (Android).",
-      "python": "Python: my main language at university; used less in recent years."
     }
   },
   "contact": {
@@ -198,10 +192,6 @@ export default {
     "concise": {
       "location": "Taipei, Taiwan",
       "projectTitle": "Personal projects",
-      "developmentTitle": "Learning and additional experience",
-      "uxCourse": "Google UX Design Certificate: in progress, studying UI/UX design to improve collaboration with designers.",
-      "tauri": "Currently using it for a personal project in development.",
-      "flutter": "Used on a project in my previous role.",
       "workTitle": "Work preferences",
       "work": "No near-term relocation plans. I prefer hybrid work, with a commuting range covering locations in Greater Taipei accessible by public transport and bicycle.",
       "remoteExperience": "Experienced in remote collaboration with colleagues across locations and time zones."

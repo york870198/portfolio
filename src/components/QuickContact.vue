@@ -109,7 +109,7 @@ const { t } = useI18n({ useScope: 'global' })
   padding: 0.25rem 0.6rem;
   background: var(--accent-primary);
   color: var(--accent-ink);
-  font-size: 0.8125rem;
+  font-size: var(--text-small);
   font-weight: 600;
   border-radius: var(--radius-control);
   white-space: nowrap;

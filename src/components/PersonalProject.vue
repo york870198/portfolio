@@ -48,26 +48,27 @@ const projectLinks = {
           <strong>{{ t(`${contentKey}.labels.${item}`) }}</strong>
           {{ t(`${contentKey}.${item}`) }}
         </li>
-        <!-- Keep full URL text visible so printed PDF readers can access every link. -->
-        <li v-for="link in projectLinks[props.project]" :key="link.label">
-          <strong>{{ t(`${contentKey}.labels.${link.label}`) }}</strong>
-          <a :href="link.href" target="_blank" rel="noopener noreferrer" class="project-url">
-            {{ link.text }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+        <li v-if="props.project === 'mountainDog' && !props.compact">
+          <strong>{{ t('projects.mountainDog.labels.liveScreens') }}</strong>
+          <a
+            href="https://indie-dev-fayang.com/mountaindog/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-url"
+          >
+            {{ t('projects.mountainDog.visitSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
           </a>
         </li>
+        <!-- Keep full URL text visible so printed PDF readers can access every link. -->
+        <template v-else>
+          <li v-for="link in projectLinks[props.project]" :key="link.label">
+            <strong>{{ t(`${contentKey}.labels.${link.label}`) }}</strong>
+            <a :href="link.href" target="_blank" rel="noopener noreferrer" class="project-url">
+              {{ link.text }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+            </a>
+          </li>
+        </template>
       </ul>
-
-      <p v-if="props.project === 'mountainDog' && !props.compact" class="project-guide">
-        {{ t('projects.mountainDog.livePrompt') }}
-        <a
-          href="https://indie-dev-fayang.com/mountaindog/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-guide-link"
-        >
-          {{ t('projects.mountainDog.visitSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
-        </a>
-      </p>
     </div>
   </article>
 </template>
@@ -88,6 +89,7 @@ const projectLinks = {
 }
 
 .project-meta-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -111,6 +113,7 @@ const projectLinks = {
 }
 
 .project-body-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -142,6 +145,7 @@ const projectLinks = {
 }
 
 .project-url {
+  overflow-wrap: anywhere;
   color: var(--text-primary);
   text-decoration: underline;
   margin-left: 0.2rem;
@@ -151,24 +155,9 @@ const projectLinks = {
   color: var(--accent-text);
 }
 
-.project-guide {
-  font-size: var(--text-body);
-  color: var(--text-secondary);
-}
-
-.project-guide-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-left: 0.35rem;
-  color: var(--accent-text);
-  font-weight: 600;
-  text-decoration: underline;
-}
-
 @media (max-width: 820px) {
   .personal-project {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

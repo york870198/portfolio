@@ -321,7 +321,7 @@ const { t } = useI18n({ useScope: 'global' })
   align-items: center;
   min-height: 48px;
   padding: 0.65rem 0.75rem;
-  font-size: 1.0625rem;
+  font-size: var(--text-body);
   font-weight: 500;
   color: var(--text-primary);
 }

@@ -20,13 +20,26 @@ const workItems: { id: WorkItemId; titleKey: string; metaKey: string }[] = [
   { id: 'vue3Rebuild', titleKey: 'projects.vue3Rebuild.title', metaKey: 'projects.vue3Rebuild.shortMeta' }
 ]
 
+function navigateWork(event: KeyboardEvent, id: WorkItemId) {
+  const index = workItems.findIndex(item => item.id === id)
+  let next = index
+  switch (event.key) {
+    case 'ArrowDown': next = (index + 1) % workItems.length; break
+    case 'ArrowUp': next = (index + workItems.length - 1) % workItems.length; break
+    case 'Home': next = 0; break
+    case 'End': next = workItems.length - 1; break
+    default: return
+  }
+  event.preventDefault()
+  activeWork.value = workItems[next]!.id
+  pageRoot.value?.querySelector<HTMLButtonElement>(`#work-tab-${activeWork.value}`)?.focus()
+}
+
 const socialLinks = [
   { id: 'github', name: 'GitHub', url: 'https://github.com/york870198', descKey: 'contact.links.github' },
   { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/fay-chung-682698224/', descKey: 'contact.links.linkedin' },
   { id: 'cake', name: 'Cake', url: 'https://www.cake.me/me/fayang', descKey: 'contact.links.cake' }
 ]
-
-const beyondKeys = ['uxCourse', 'tauri', 'flutter', 'capacitor', 'python'] as const
 
 onMounted(() => {
   const root = pageRoot.value
@@ -70,7 +83,7 @@ const { t } = useI18n({ useScope: 'global' })
             <p class="hero-role">{{ t('hero.role') }}</p>
             <p class="hero-summary">{{ t('hero.summary') }}</p>
             <div class="hero-mobile-cta">
-              <NavigationLink to="/resume" class="btn-primary">{{ t('common.navbar.downloadResume') }}</NavigationLink>
+              <NavigationLink :to="{ path: '/resume', query: { print: 'true' } }" class="btn-primary">{{ t('common.navbar.downloadResume') }}</NavigationLink>
             </div>
           </div>
         </div>
@@ -104,7 +117,7 @@ const { t } = useI18n({ useScope: 'global' })
         <h2 id="projects-heading" class="sr-only">{{ t('projects.heading') }}</h2>
 
         <div class="work-stage motion-enter motion-delay-3">
-          <div class="work-ledger" role="tablist" :aria-label="t('projects.switcherLabel')">
+          <div class="work-ledger" role="tablist" aria-orientation="vertical" :aria-label="t('projects.switcherLabel')">
             <button
               v-for="item in workItems"
               :key="item.id"
@@ -112,9 +125,11 @@ const { t } = useI18n({ useScope: 'global' })
               type="button"
               role="tab"
               :aria-selected="activeWork === item.id"
+              :tabindex="activeWork === item.id ? 0 : -1"
               :aria-controls="`work-panel-${item.id}`"
               :class="['ledger-row', { 'is-active': activeWork === item.id }]"
               @click="activeWork = item.id"
+              @keydown="navigateWork($event, item.id)"
             >
               <span class="ledger-indicator" aria-hidden="true"></span>
               <span class="ledger-copy">
@@ -126,11 +141,13 @@ const { t } = useI18n({ useScope: 'global' })
 
           <div class="stage-viewport">
             <div
-              v-if="activeWork === 'scratchTicketBoard'"
               id="work-panel-scratchTicketBoard"
               role="tabpanel"
+              :tabindex="activeWork === 'scratchTicketBoard' ? 0 : -1"
+              :aria-hidden="activeWork !== 'scratchTicketBoard'"
+              :inert="activeWork !== 'scratchTicketBoard'"
               aria-labelledby="work-tab-scratchTicketBoard"
-              class="stage-panel"
+              :class="['stage-panel', { 'is-hidden': activeWork !== 'scratchTicketBoard' }]"
             >
               <figure class="stage-figure" data-ui>
                 <img
@@ -158,11 +175,13 @@ const { t } = useI18n({ useScope: 'global' })
             </div>
 
             <div
-              v-else-if="activeWork === 'mountainDog'"
               id="work-panel-mountainDog"
               role="tabpanel"
+              :tabindex="activeWork === 'mountainDog' ? 0 : -1"
+              :aria-hidden="activeWork !== 'mountainDog'"
+              :inert="activeWork !== 'mountainDog'"
               aria-labelledby="work-tab-mountainDog"
-              class="stage-panel stage-spec-sheet"
+              :class="['stage-panel', 'stage-spec-sheet', { 'is-hidden': activeWork !== 'mountainDog' }]"
             >
               <p class="stage-status tnum">{{ t('projects.mountainDog.period') }}</p>
               <h3 class="stage-heading">{{ t('projects.mountainDog.title') }}</h3>
@@ -171,24 +190,28 @@ const { t } = useI18n({ useScope: 'global' })
                 <li><strong>{{ t('projects.mountainDog.labels.approach') }}</strong> {{ t('projects.mountainDog.approach') }}</li>
                 <li><strong>{{ t('projects.mountainDog.labels.stack') }}</strong> {{ t('projects.mountainDog.stack') }}</li>
                 <li class="tnum"><strong>{{ t('projects.mountainDog.labels.outcome') }}</strong> {{ t('projects.mountainDog.outcome') }}</li>
+                <li>
+                  <strong>{{ t('projects.mountainDog.labels.liveScreens') }}</strong>
+                  <a
+                    href="https://indie-dev-fayang.com/mountaindog/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="stage-link"
+                  >
+                    {{ t('projects.mountainDog.visitSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                  </a>
+                </li>
               </ul>
-              <p class="stage-live-note">{{ t('projects.mountainDog.livePrompt') }}</p>
-              <a
-                href="https://indie-dev-fayang.com/mountaindog/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary stage-cta"
-              >
-                {{ t('projects.mountainDog.visitSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
-              </a>
             </div>
 
             <div
-              v-else
               id="work-panel-vue3Rebuild"
               role="tabpanel"
+              :tabindex="activeWork === 'vue3Rebuild' ? 0 : -1"
+              :aria-hidden="activeWork !== 'vue3Rebuild'"
+              :inert="activeWork !== 'vue3Rebuild'"
               aria-labelledby="work-tab-vue3Rebuild"
-              class="stage-panel stage-spec-sheet"
+              :class="['stage-panel', 'stage-spec-sheet', { 'is-hidden': activeWork !== 'vue3Rebuild' }]"
             >
               <p class="stage-status tnum">{{ t('experience.period') }} · {{ t('experience.promotion') }}</p>
               <h3 class="stage-heading">{{ t('experience.projectTitle') }}</h3>
@@ -272,13 +295,6 @@ const { t } = useI18n({ useScope: 'global' })
               </a>
             </div>
           </div>
-        </div>
-
-        <div class="beyond-band" data-reveal>
-          <h3 class="subsection-title">{{ t('skills.beyond.heading') }}</h3>
-          <ul class="beyond-list">
-            <li v-for="key in beyondKeys" :key="key">{{ t(`skills.beyond.${key}`) }}</li>
-          </ul>
         </div>
       </div>
     </section>
@@ -497,22 +513,22 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .stage-viewport {
+  display: grid;
   min-width: 0;
 }
 
 .stage-panel {
-  animation: panel-swap 240ms var(--ease-out) both;
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 100%;
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
-@keyframes panel-swap {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.stage-panel.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
 }
 
 .stage-figure {
@@ -601,15 +617,6 @@ const { t } = useI18n({ useScope: 'global' })
   color: var(--text-primary);
 }
 
-.stage-live-note {
-  font-size: var(--text-small);
-  color: var(--text-secondary);
-}
-
-.stage-cta {
-  margin-top: 0.25rem;
-}
-
 .projects-catalog {
   margin-top: clamp(3rem, 5vw, 4.5rem);
   display: flex;
@@ -688,25 +695,6 @@ const { t } = useI18n({ useScope: 'global' })
   color: var(--accent-text);
   text-decoration: underline;
   white-space: nowrap;
-}
-
-.beyond-band {
-  margin-top: clamp(2.25rem, 4vw, 3.25rem);
-  padding: 1.75rem;
-  background: var(--bg-surface);
-}
-
-.beyond-list {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem 2rem;
-}
-
-.beyond-list li {
-  font-size: var(--text-body);
-  line-height: 1.6;
-  color: var(--text-secondary);
 }
 
 /* Contact Closing Band */
@@ -844,10 +832,6 @@ const { t } = useI18n({ useScope: 'global' })
   .hero-header {
     grid-template-columns: 1fr;
     gap: 1rem;
-  }
-
-  .beyond-list {
-    grid-template-columns: 1fr;
   }
 }
 

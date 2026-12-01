@@ -31,12 +31,15 @@ describe('approved bilingual content', () => {
     expect(en.projects.mountainDog.period).toContain('In Google Play closed testing')
   })
 
-  it('retains approved English wording and omits retired 5W1H / Plurk keys', () => {
+  it('retains approved English wording and omits retired 5W1H / Plurk / UX course keys', () => {
     expect(en.hero.summary).toContain('design systems')
-    expect(en.resume.concise.flutter).toBe('Used on a project in my previous role.')
     expect(en.contact.links.linkedin).toBe('Professional experience and connections.')
     expect(en.contact.links).not.toHaveProperty('plurk')
     expect(zhTW.contact.links).not.toHaveProperty('plurk')
+    expect(en.skills).not.toHaveProperty('beyond')
+    expect(zhTW.skills).not.toHaveProperty('beyond')
+    expect(JSON.stringify(en)).not.toContain('Google UX Design Certificate')
+    expect(JSON.stringify(zhTW)).not.toContain('Google UX Design Certificate')
     expect(en).not.toHaveProperty('who')
     expect(en).not.toHaveProperty('why')
   })

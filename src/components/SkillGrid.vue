@@ -1,15 +1,28 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
+interface SkillItem {
+  id: string
+  label?: string
+  messageKey?: string
+  extended?: boolean
+}
+
+interface SkillCategory {
+  id: string
+  nameKey: string
+  skills: SkillItem[]
+}
+
 // One shared catalog for the homepage skills section and the printable resume.
-const skillCategories = [
+const skillCategories: SkillCategory[] = [
   {
     id: 'frontend',
     nameKey: 'skills.categories.frontend.title',
     skills: [
       { id: 'vue', label: 'Vue 3 (Pinia / Vue Router)' },
       { id: 'react', label: 'React 18+ (functional components / Redux)' },
-      { id: 'typescript', messageKey: 'skills.categories.frontend.typescript' },
+      { id: 'typescript', label: 'TypeScript' },
       { id: 'vite', label: 'Vite / pnpm' },
       { id: 'pwa', label: 'PWA', extended: true },
       { id: 'browserCompatibility', messageKey: 'skills.categories.frontend.browserCompatibility', extended: true }
@@ -35,6 +48,16 @@ const skillCategories = [
       { id: 'responsive', messageKey: 'skills.categories.design.responsive' },
       { id: 'ci', label: 'CI/CD (GitHub Actions / GitHub Pages)' },
       { id: 'vitest', label: 'Vitest' }
+    ]
+  },
+  {
+    id: 'other',
+    nameKey: 'skills.categories.other.title',
+    skills: [
+      { id: 'capacitor', label: 'Capacitor' },
+      { id: 'tauri', label: 'Tauri' },
+      { id: 'flutter', label: 'Flutter' },
+      { id: 'python', label: 'Python', extended: true }
     ]
   }
 ]
@@ -63,8 +86,8 @@ const { t } = useI18n({ useScope: 'global' })
 <style scoped>
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .skill-category-block {
@@ -92,16 +115,22 @@ const { t } = useI18n({ useScope: 'global' })
   color: var(--text-secondary);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1040px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
   .skills-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
   }
 }
 
 @media print {
   .skills-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 0.75rem !important;
   }
 

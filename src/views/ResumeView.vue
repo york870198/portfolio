@@ -98,15 +98,6 @@ const { t } = useI18n({ useScope: 'global' })
           <SkillGrid compact />
         </section>
 
-        <section class="resume-section resume-body" aria-labelledby="resume-development-title">
-          <h2 id="resume-development-title" class="resume-section-title">{{ t('resume.concise.developmentTitle') }}</h2>
-          <ul>
-            <li>{{ t('resume.concise.uxCourse') }}</li>
-            <li><strong>Tauri{{ t('common.labelSeparator') }}</strong> {{ t('resume.concise.tauri') }}</li>
-            <li><strong>Flutter{{ t('common.labelSeparator') }}</strong> {{ t('resume.concise.flutter') }}</li>
-          </ul>
-        </section>
-
         <section class="resume-section resume-body" aria-labelledby="resume-work-title">
           <h2 id="resume-work-title" class="resume-section-title">{{ t('resume.concise.workTitle') }}</h2>
           <p>{{ t('resume.concise.work') }}</p>
@@ -172,18 +163,18 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .profile-name {
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: var(--text-heading);
   letter-spacing: -0.03em;
 }
 
 .profile-title {
-  font-size: 1.125rem;
+  font-size: var(--text-lead);
   font-weight: 600;
   color: var(--accent-text);
 }
 
 .profile-summary {
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1.7;
   color: var(--text-secondary);
   max-width: 65ch;
@@ -191,7 +182,7 @@ const { t } = useI18n({ useScope: 'global' })
 
 .profile-contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 0.5rem 1.25rem;
 }
 
@@ -200,16 +191,18 @@ const { t } = useI18n({ useScope: 'global' })
   align-items: center;
   gap: 0.55rem;
   min-height: 44px;
-  font-size: 0.9375rem;
+  font-size: var(--text-small);
   color: var(--text-secondary);
 }
 
 .contact-icon {
   color: var(--accent-text);
-  font-size: 1.05rem;
+  font-size: var(--text-body);
 }
 
 .contact-link {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--text-primary);
   font-weight: 500;
   text-decoration: underline;
@@ -232,7 +225,7 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .resume-section-title {
-  font-size: 1.375rem;
+  font-size: var(--text-lead);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -245,7 +238,7 @@ const { t } = useI18n({ useScope: 'global' })
 
 .resume-body {
   color: var(--text-secondary);
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1.75;
 }
 
