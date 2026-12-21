@@ -25,10 +25,12 @@ describe('approved bilingual content', () => {
     }
   })
 
-  // Mountain Dog is still in closed testing; change only once it is public on Google Play.
-  it('describes Mountain Dog as in closed testing, not launched', () => {
-    expect(zhTW.projects.mountainDog.period).toContain('Google Play 封閉測試中')
-    expect(en.projects.mountainDog.period).toContain('In Google Play closed testing')
+  // Mountain Dog has completed closed testing and is live on Google Play.
+  it('describes Mountain Dog as live on Google Play rather than in closed testing', () => {
+    expect(zhTW.projects.mountainDog.period).toContain('Google Play 正式上架')
+    expect(en.projects.mountainDog.period).toContain('Live on Google Play')
+    expect(JSON.stringify(zhTW)).not.toContain('封閉測試')
+    expect(JSON.stringify(en)).not.toMatch(/closed test/i)
   })
 
   it('retains approved English wording and omits retired 5W1H / Plurk / UX course keys', () => {

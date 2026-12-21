@@ -82,20 +82,21 @@ export default {
     "mountainDog": {
       "title": "Mountain Dog",
       "badge": "個人專案 · Android",
-      "shortMeta": "TypeScript · Vite · Capacitor · 4 天 / 12 份 ADR",
+      "shortMeta": "TypeScript · Vite · Capacitor · 已上架 Google Play",
       "summary": "獨立開發的 Android 文字餵食遊戲：輸入任何文字當食物，把伯恩山犬餵得和山一樣大。",
-      "period": "2026 年 11 月起 · Google Play 封閉測試中",
+      "period": "2026 年 11 月起 · Google Play 正式上架",
       "labels": {
         "approach": "開發方式：",
         "stack": "使用技術：",
         "outcome": "成果：",
-        "link": "遊戲網站：",
-        "liveScreens": "實機畫面："
+        "googlePlay": "Google Play：",
+        "developerSite": "開發者網站："
       },
       "approach": "一人負責產品定義、架構決策與驗收，以規格、工票與架構決策紀錄（ADR）引導 AI coding agent 實作。",
       "stack": "TypeScript、Vite、Capacitor（Android）",
-      "outcome": "4 天從第一個 commit 到送審 Google Play 封閉測試；記錄 12 份架構決策。",
-      "visitSite": "前往遊戲網站查看"
+      "outcome": "完成 Android 封裝並於 Google Play 正式上架；記錄 12 份 ADR。",
+      "visitGooglePlay": "前往 Google Play 查看",
+      "visitDeveloperSite": "查看專案介紹與實機畫面"
     },
     "vue3Rebuild": {
       "title": "Vue 2 → Vue 3 產品重建",
@@ -155,8 +156,8 @@ export default {
       "toolDetail": "以 React 與 TypeScript 實作本機 Markdown 工單唯讀看板，並以 Node.js 封裝 CLI 與 HTTP 服務發布至 npm。",
       "toolLink": "檢視專案與截圖",
       "appTitle": "Mountain Dog（Android）",
-      "appDetail": "以 TypeScript、Vite 與 Capacitor 獨立封裝 Android 遊戲，透過規格與 12 份 ADR 引導實作並送審封閉測試。",
-      "appLink": "前往遊戲網站"
+      "appDetail": "以 TypeScript、Vite 與 Capacitor 獨立開發並封裝 Android 遊戲，透過規格與 12 份 ADR 引導實作，已於 Google Play 正式上架。",
+      "appLink": "前往 Google Play"
     }
   },
   "contact": {

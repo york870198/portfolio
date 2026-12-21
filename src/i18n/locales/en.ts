@@ -83,20 +83,21 @@ export default {
     "mountainDog": {
       "title": "Mountain Dog",
       "badge": "Personal project · Android",
-      "shortMeta": "TypeScript · Vite · Capacitor · 4 days / 12 ADRs",
+      "shortMeta": "TypeScript · Vite · Capacitor · Live on Google Play",
       "summary": "A solo-built Android game: type any text as food and feed a Bernese Mountain Dog until it grows as big as a mountain.",
-      "period": "Nov 2026–present · In Google Play closed testing",
+      "period": "Nov 2026–present · Live on Google Play",
       "labels": {
         "approach": "Approach:",
         "stack": "Stack:",
         "outcome": "Outcome:",
-        "link": "Game website:",
-        "liveScreens": "Live screens:"
+        "googlePlay": "Google Play:",
+        "developerSite": "Developer site:"
       },
       "approach": "I owned product definition, architecture decisions, and acceptance, and guided an AI coding agent with specs, tickets, and architecture decision records (ADRs).",
       "stack": "TypeScript, Vite, Capacitor (Android)",
-      "outcome": "Went from first commit to a Google Play closed-test submission in 4 days; documented 12 architecture decisions.",
-      "visitSite": "View on the game website"
+      "outcome": "Shipped the Android build to Google Play with 12 documented ADRs.",
+      "visitGooglePlay": "View on Google Play",
+      "visitDeveloperSite": "View project intro & live screens"
     },
     "vue3Rebuild": {
       "title": "Vue 2 → Vue 3 Product Rebuild",
@@ -156,8 +157,8 @@ export default {
       "toolDetail": "Built a read-only local Markdown ticket board in React and TypeScript, paired with a Node.js CLI and HTTP server published on npm.",
       "toolLink": "Inspect project & screenshot",
       "appTitle": "Mountain Dog (Android)",
-      "appDetail": "Shipped an Android text-feeding game with TypeScript, Vite, and Capacitor, guided by specs and 12 ADRs through Google Play closed testing.",
-      "appLink": "Visit game website"
+      "appDetail": "Built and packaged an Android text-feeding game with TypeScript, Vite, and Capacitor, guided by specs and 12 ADRs and published on Google Play.",
+      "appLink": "View on Google Play"
     }
   },
   "contact": {

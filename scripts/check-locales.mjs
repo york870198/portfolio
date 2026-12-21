@@ -34,8 +34,7 @@ function placeholders(message, key) {
 const tokenAliases = {
   'experience.period': { '12': 'Dec', '5': 'May' },
   'projects.mountainDog.period': { '11': 'Nov' },
-  'projects.mountainDog.shortMeta': { 'ADR': 'ADRs' },
-  'projects.mountainDog.outcome': { 'commit': 'commit' },
+  'projects.mountainDog.outcome': { 'ADR': 'ADRs' },
   'skills.proof.appDetail': { 'ADR': 'ADRs' }
 }
 

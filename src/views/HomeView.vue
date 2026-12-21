@@ -191,14 +191,25 @@ const { t } = useI18n({ useScope: 'global' })
                 <li><strong>{{ t('projects.mountainDog.labels.stack') }}</strong> {{ t('projects.mountainDog.stack') }}</li>
                 <li class="tnum"><strong>{{ t('projects.mountainDog.labels.outcome') }}</strong> {{ t('projects.mountainDog.outcome') }}</li>
                 <li>
-                  <strong>{{ t('projects.mountainDog.labels.liveScreens') }}</strong>
+                  <strong>{{ t('projects.mountainDog.labels.googlePlay') }}</strong>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="stage-link"
+                  >
+                    {{ t('projects.mountainDog.visitGooglePlay') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                  </a>
+                </li>
+                <li>
+                  <strong>{{ t('projects.mountainDog.labels.developerSite') }}</strong>
                   <a
                     href="https://indie-dev-fayang.com/mountaindog/"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="stage-link"
                   >
-                    {{ t('projects.mountainDog.visitSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                    {{ t('projects.mountainDog.visitDeveloperSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
                   </a>
                 </li>
               </ul>
@@ -286,7 +297,7 @@ const { t } = useI18n({ useScope: 'global' })
               <p class="proof-name">{{ t('skills.proof.appTitle') }}</p>
               <p class="proof-detail">{{ t('skills.proof.appDetail') }}</p>
               <a
-                href="https://indie-dev-fayang.com/mountaindog/"
+                href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="proof-link"

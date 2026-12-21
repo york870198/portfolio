@@ -14,9 +14,27 @@ const details = computed(() => props.project === 'mountainDog'
   ? ['approach', 'stack', 'outcome']
   : props.compact ? ['stack', 'outcome'] : ['features', 'stack', 'outcome'])
 
-const projectLinks = {
+interface ProjectLink {
+  label: string
+  href: string
+  text: string
+  actionKey?: string
+}
+
+const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> = {
   mountainDog: [
-    { label: 'link', href: 'https://indie-dev-fayang.com/mountaindog/', text: 'indie-dev-fayang.com/mountaindog' }
+    {
+      label: 'googlePlay',
+      href: 'https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame',
+      text: 'play.google.com/store/apps/details?id=com.fayang.mountaindoggame',
+      actionKey: 'visitGooglePlay'
+    },
+    {
+      label: 'developerSite',
+      href: 'https://indie-dev-fayang.com/mountaindog/',
+      text: 'indie-dev-fayang.com/mountaindog',
+      actionKey: 'visitDeveloperSite'
+    }
   ],
   scratchTicketBoard: [
     { label: 'npm', href: 'https://www.npmjs.com/package/scratch-ticket-board', text: 'npmjs.com/package/scratch-ticket-board' },
@@ -48,26 +66,13 @@ const projectLinks = {
           <strong>{{ t(`${contentKey}.labels.${item}`) }}</strong>
           {{ t(`${contentKey}.${item}`) }}
         </li>
-        <li v-if="props.project === 'mountainDog' && !props.compact">
-          <strong>{{ t('projects.mountainDog.labels.liveScreens') }}</strong>
-          <a
-            href="https://indie-dev-fayang.com/mountaindog/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="project-url"
-          >
-            {{ t('projects.mountainDog.visitSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+        <!-- Keep full URL text visible in compact/print mode so printed PDF readers can access every link. -->
+        <li v-for="link in projectLinks[props.project]" :key="link.label">
+          <strong>{{ t(`${contentKey}.labels.${link.label}`) }}</strong>
+          <a :href="link.href" target="_blank" rel="noopener noreferrer" class="project-url">
+            {{ !props.compact && link.actionKey ? t(`${contentKey}.${link.actionKey}`) : link.text }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
           </a>
         </li>
-        <!-- Keep full URL text visible so printed PDF readers can access every link. -->
-        <template v-else>
-          <li v-for="link in projectLinks[props.project]" :key="link.label">
-            <strong>{{ t(`${contentKey}.labels.${link.label}`) }}</strong>
-            <a :href="link.href" target="_blank" rel="noopener noreferrer" class="project-url">
-              {{ link.text }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
-            </a>
-          </li>
-        </template>
       </ul>
     </div>
   </article>

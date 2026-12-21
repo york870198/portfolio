@@ -77,12 +77,16 @@ describe('localized single-page overview and printable resume', () => {
     expect(previewImg.alt).toBeTruthy()
     expect(main.querySelector('a[href="https://www.npmjs.com/package/scratch-ticket-board"]')).not.toBeNull()
 
-    // Switching to Mountain Dog shows text-only spec and guides readers to live game site
+    // Switching to Mountain Dog shows text-only spec with both Google Play and developer site links
     document.querySelector<HTMLButtonElement>('#work-tab-mountainDog')!.click()
     await nextTick()
     expect(document.querySelector('#work-panel-mountainDog')).not.toBeNull()
     expect(document.querySelector('#work-panel-mountainDog img')).toBeNull()
+    expect(document.querySelector('#work-panel-mountainDog a[href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"]')).not.toBeNull()
     expect(document.querySelector('#work-panel-mountainDog a[href="https://indie-dev-fayang.com/mountaindog/"]')).not.toBeNull()
+    expect(main.querySelector('#mountain-dog a[href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"]')).not.toBeNull()
+    expect(main.querySelector('#mountain-dog a[href="https://indie-dev-fayang.com/mountaindog/"]')).not.toBeNull()
+    expect(main.querySelector('#skills a[href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"]')).not.toBeNull()
   })
 
   it.each(['zh-TW', 'en'])('includes both projects and printable tool URLs without the screenshot in the %s resume', async locale => {
@@ -92,7 +96,12 @@ describe('localized single-page overview and printable resume', () => {
     expect(project.querySelector('figure')).toBeNull()
     expect(project.querySelector('a[href="https://github.com/york870198/scratch-ticket-board"]')!.textContent).toContain('github.com/york870198/scratch-ticket-board')
     expect(project.querySelector('a[href="https://www.npmjs.com/package/scratch-ticket-board"]')!.textContent).toContain('npmjs.com/package/scratch-ticket-board')
-    expect(document.querySelector('#mountain-dog h3')).not.toBeNull()
+    const mountainDog = document.querySelector('#mountain-dog')!
+    expect(mountainDog.querySelector('h3')).not.toBeNull()
+    expect(mountainDog.querySelector('a[href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"]')!.textContent)
+      .toContain('play.google.com/store/apps/details?id=com.fayang.mountaindoggame')
+    expect(mountainDog.querySelector('a[href="https://indie-dev-fayang.com/mountaindog/"]')!.textContent)
+      .toContain('indie-dev-fayang.com/mountaindog')
   })
 
   it('switches the same page and reactive skill lists through a labelled native language control', async () => {
