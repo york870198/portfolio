@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { nextTick, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import WorkExperience from '@/components/WorkExperience.vue'
 import PersonalProject from '@/components/PersonalProject.vue'
 import NavigationLink from '@/components/NavigationLink.vue'
@@ -9,19 +9,35 @@ import Icon from '@/components/Icon.vue'
 import SkillGrid from '@/components/SkillGrid.vue'
 
 const route = useRoute()
+const router = useRouter()
 
 const printResume = () => {
   window.print()
 }
 
 let isMounted = false
-onUnmounted(() => { isMounted = false })
+let clearPrintParams: (() => void) | undefined
+
+onUnmounted(() => {
+  isMounted = false
+  if (clearPrintParams) window.removeEventListener('afterprint', clearPrintParams)
+})
+
 onMounted(async () => {
   isMounted = true
   if (route.query.print === 'true' || route.query.auto === 'true') {
     await nextTick()
     await document.fonts?.ready
-    if (isMounted) window.print()
+    if (!isMounted) return
+    clearPrintParams = () => {
+      if (!isMounted) return
+      const cleanQuery = { ...route.query }
+      delete cleanQuery.print
+      delete cleanQuery.auto
+      void router.replace({ path: route.path, query: cleanQuery, hash: route.hash })
+    }
+    window.addEventListener('afterprint', clearPrintParams, { once: true })
+    window.print()
   }
 })
 
@@ -85,8 +101,8 @@ const { t } = useI18n({ useScope: 'global' })
         <section class="resume-section" aria-labelledby="resume-project-title">
           <h2 id="resume-project-title" class="resume-section-title">{{ t('resume.concise.projectTitle') }}</h2>
           <div class="section-content-flow">
-            <PersonalProject project="mountainDog" compact :heading-level="3" />
             <PersonalProject project="scratchTicketBoard" compact :heading-level="3" />
+            <PersonalProject project="mountainDog" compact :heading-level="3" />
           </div>
         </section>
 
@@ -282,10 +298,11 @@ const { t } = useI18n({ useScope: 'global' })
   }
 
   .resume-profile-header {
-    padding: 1.25rem !important;
-    margin-bottom: 1.5rem !important;
+    padding: 0.95rem 1.1rem !important;
+    gap: 0.85rem !important;
+    margin-bottom: 1.1rem !important;
     border: 1px solid var(--border-print) !important; /* taste-skill-ignore */
-    background: #ffffff !important;
+    background: var(--bg-primary) !important;
   }
 
   .contact-item {
@@ -293,11 +310,19 @@ const { t } = useI18n({ useScope: 'global' })
   }
 
   .resume-sections-flow {
-    gap: 1.75rem !important;
+    gap: 1.15rem !important;
+  }
+
+  .resume-section {
+    gap: 0.65rem !important;
+  }
+
+  .section-content-flow {
+    gap: 0.75rem !important;
   }
 
   .resume-section-title {
-    padding: 0 0 0.3rem !important;
+    padding: 0 0 0.25rem !important;
     background: transparent !important;
     border-bottom: 1px solid var(--border-print) !important; /* taste-skill-ignore */
     break-after: avoid !important;

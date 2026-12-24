@@ -197,8 +197,8 @@ const { t } = useI18n({ useScope: 'global' })
             >
               <p class="stage-status tnum">{{ t('projects.mountainDog.period') }}</p>
               <h3 class="stage-heading">{{ t('projects.mountainDog.title') }}</h3>
-              <p class="stage-summary">{{ t('projects.mountainDog.summary') }}</p>
-              <p class="stage-outcome tnum">{{ t('projects.mountainDog.outcome') }}</p>
+              <p class="stage-lead tnum">{{ t('projects.mountainDog.outcome') }}</p>
+              <p class="stage-meta">{{ t('projects.mountainDog.stack') }}</p>
               <div class="stage-actions">
                 <a
                   href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"
@@ -230,8 +230,8 @@ const { t } = useI18n({ useScope: 'global' })
             >
               <p class="stage-status tnum">{{ t('experience.period') }} · {{ t('experience.promotion') }}</p>
               <h3 class="stage-heading">{{ t('experience.projectTitle') }}</h3>
-              <p class="stage-summary">{{ t('projects.vue3Rebuild.summary') }}</p>
-              <p class="stage-outcome">{{ t('experience.outcome') }}</p>
+              <p class="stage-lead">{{ t('projects.vue3Rebuild.summary') }}</p>
+              <p class="stage-meta">{{ t('experience.outcome') }}</p>
               <NavigationLink :to="{ path: '/', hash: '#experience' }" class="stage-jump-link">
                 {{ t('projects.vue3Rebuild.readFull') }}
               </NavigationLink>
@@ -425,12 +425,13 @@ const { t } = useI18n({ useScope: 'global' })
 .spec-ledger {
   margin-top: clamp(1.25rem, 2vw, 1.75rem);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
   gap: 2px;
   background: var(--bg-primary);
 }
 
 .spec-cell {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -446,10 +447,12 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .spec-value {
+  min-width: 0;
   font-size: var(--text-body);
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.4;
+  overflow-wrap: break-word;
 }
 
 /* Selected Work Asymmetric Interactive Stage */
@@ -527,32 +530,20 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .stage-viewport {
+  display: grid;
   min-width: 0;
 }
 
 .stage-panel {
+  grid-area: 1 / 1;
   min-width: 0;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .stage-panel:not(.is-hidden) {
-    animation: stage-settle 220ms var(--ease-out) both;
-  }
-}
-
-@keyframes stage-settle {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  transition: opacity 220ms var(--ease-out);
 }
 
 .stage-panel.is-hidden {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .stage-figure {
@@ -620,11 +611,12 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .stage-spec-sheet {
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.75rem, 3.2vw, 2.75rem);
   background: var(--bg-surface);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 0.9rem;
 }
 
@@ -638,14 +630,14 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: var(--text-lead);
 }
 
-.stage-summary {
+.stage-lead {
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--text-primary);
   max-width: var(--measure-prose);
 }
 
-.stage-outcome {
+.stage-meta {
   font-size: var(--text-body);
   line-height: 1.6;
   color: var(--text-secondary);
@@ -854,13 +846,25 @@ const { t } = useI18n({ useScope: 'global' })
   line-height: 1.5;
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 65em) {
   .spec-ledger {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .work-stage {
     grid-template-columns: 1fr;
+  }
+
+  .stage-viewport {
+    display: block;
+  }
+
+  .stage-panel.is-hidden {
+    display: none;
+  }
+
+  .stage-spec-sheet {
+    justify-content: flex-start;
   }
 
   .projects-catalog {
@@ -876,27 +880,27 @@ const { t } = useI18n({ useScope: 'global' })
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 51.25em) {
   .hero-header {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .hero-mobile-cta {
     display: block;
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .spec-ledger {
     grid-template-columns: 1fr;
   }
 
   .spec-cell {
     display: grid;
-    grid-template-columns: minmax(4.75rem, 0.32fr) minmax(0, 1fr);
+    grid-template-columns: minmax(4.5rem, 0.25fr) minmax(0, 1fr);
     align-items: baseline;
     gap: 0.25rem 0.75rem;
     padding: 0.65rem 0.9rem;
@@ -907,7 +911,7 @@ const { t } = useI18n({ useScope: 'global' })
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 22.4375em) {
   .spec-cell {
     grid-template-columns: 1fr;
     gap: 0.25rem;

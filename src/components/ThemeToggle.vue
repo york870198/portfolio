@@ -1,21 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { ref } from 'vue'
+import { isDark, toggleTheme } from '@/theme'
 import Icon from './Icon.vue'
-
-// index.html resolves the saved or OS system theme before first paint.
-const isDark = ref(document.documentElement.dataset.theme === 'dark')
-
-const toggleTheme = () => {
-  isDark.value = !isDark.value
-  const theme = isDark.value ? 'dark' : 'light'
-  document.documentElement.setAttribute('data-theme', theme)
-  try {
-    localStorage.setItem('portfolio-theme', theme)
-  } catch {
-    // Ignore storage errors in restricted environments.
-  }
-}
 
 const { t } = useI18n({ useScope: 'global' })
 </script>

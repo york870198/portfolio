@@ -181,9 +181,17 @@ const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> 
 @media print {
   .personal-project {
     display: block !important;
-    padding: 0.9rem !important;
+    padding: 0.75rem 0.9rem !important;
     border: 1px solid var(--border-print) !important; /* taste-skill-ignore */
-    background: #ffffff !important;
+    background: var(--bg-primary) !important;
+  }
+
+  .project-body-col {
+    gap: 0.45rem !important;
+  }
+
+  .project-details {
+    gap: 0.25rem !important;
   }
 
   .project-link-item {

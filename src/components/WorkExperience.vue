@@ -138,17 +138,17 @@ const contributions = ['delivery', 'requirements', 'api', 'verification'] as con
   }
 
   .work-meta {
-    padding: 0 0 0.75rem !important;
+    padding: 0 0 0.5rem !important;
     background: transparent !important;
-    gap: 0.25rem !important;
+    gap: 0.2rem !important;
   }
 
   .work-detail {
-    gap: 0.5rem !important;
+    gap: 0.4rem !important;
   }
 
   .work-contributions {
-    gap: 0.45rem !important;
+    gap: 0.35rem !important;
     padding-left: 1rem !important;
     list-style: disc !important;
   }

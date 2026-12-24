@@ -107,8 +107,10 @@ describe('localized single-page overview and printable resume', () => {
     expect(document.querySelector<HTMLAnchorElement>('.app-footer .footer-link')!.getAttribute('href')).toBe(`/portfolio/?lang=${locale}`)
   })
 
-  it.each(['zh-TW', 'en'])('includes both projects and printable tool URLs without the screenshot in the %s resume', async locale => {
+  it.each(['zh-TW', 'en'])('includes both projects in homepage order and printable tool URLs without the screenshot in the %s resume', async locale => {
     await mountSite(`/resume?lang=${locale}`)
+    const projectIds = [...document.querySelectorAll('.personal-project')].map(el => el.id)
+    expect(projectIds).toEqual(['scratch-ticket-board', 'mountain-dog'])
     const project = document.querySelector('#scratch-ticket-board')!
     expect(project.querySelector('h3')!.textContent).toContain('Scratch Ticket Board')
     expect(project.querySelector('figure')).toBeNull()
@@ -177,6 +179,10 @@ describe('localized single-page overview and printable resume', () => {
     expect(printed[0]).toContain('Senior Frontend Engineer')
     expect(printed[0]!.match(/Taipei, Taiwan/g)).toHaveLength(1)
     expect(printed[0]).not.toMatch(/[\u3400-\u9fff]/)
+    const replaced = new Promise<void>(resolve => { const stop = router.afterEach(() => { stop(); resolve() }) })
+    window.dispatchEvent(new Event('afterprint'))
+    await replaced
+    expect(router.currentRoute.value.fullPath).toBe('/resume?lang=en')
     await router.push(`/resume?lang=zh-TW&${flag}=true`)
     await nextTick()
     expect(printed).toHaveLength(1)
@@ -239,13 +245,50 @@ describe('localized single-page overview and printable resume', () => {
     expect(document.querySelector('a[href="https://www.linkedin.com/in/fay-chung-682698224/"]')!.textContent).toContain(en.contact.links.linkedin)
     document.querySelector<HTMLButtonElement>('#mobile-menu-toggle')!.click()
     await nextTick()
-    expect(document.querySelector('#mobile-download-resume-btn')!.textContent).toContain('Download resume (PDF)')
+    const mobileDownload = document.querySelector<HTMLAnchorElement>('#mobile-download-resume-btn')!
+    expect(mobileDownload.tagName).toBe('A')
+    expect(mobileDownload.textContent!.trim()).toBe('Download Resume PDF')
+    expect(mobileDownload.getAttribute('href')).toBe('/portfolio/resume?print=true&lang=en')
     expect(document.documentElement.classList.contains('menu-open')).toBe(true)
     await router.push('/?lang=zh-TW')
     await nextTick()
     expect(document.querySelector('#mobile-dropdown-menu')).toBeNull()
     expect(document.documentElement.classList.contains('menu-open')).toBe(false)
     expect(document.querySelector('main')!.textContent).toContain('台灣 台北')
+  })
+  it('follows live OS theme changes even on narrow screens while the mobile drawer is closed, until manually overridden', async () => {
+    localStorage.removeItem('portfolio-theme')
+    document.documentElement.dataset.theme = 'light'
+    let onDarkChange: ((event: MediaQueryListEvent) => void) | undefined
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(max-width: 37.5em)',
+      media: query,
+      addEventListener: (_type: string, cb: (event: MediaQueryListEvent) => void) => {
+        if (query === '(prefers-color-scheme: dark)') onDarkChange = cb
+      },
+      removeEventListener: vi.fn()
+    }))
+
+    await mountSite('/?lang=en')
+    // On narrow screens with the drawer closed, ThemeToggle is not mounted yet.
+    expect(document.querySelector('#theme-toggle-btn')).toBeNull()
+    expect(onDarkChange).toBeDefined()
+    onDarkChange!({ matches: true } as MediaQueryListEvent)
+    await nextTick()
+    expect(document.documentElement.dataset.theme).toBe('dark')
+
+    // Opening the mobile drawer reflects the live dark state and lets the user override it.
+    document.querySelector<HTMLButtonElement>('#mobile-menu-toggle')!.click()
+    await nextTick()
+    expect(document.querySelector('#theme-toggle-btn')!.getAttribute('aria-label')).toBe('Switch to light theme')
+
+    document.querySelector<HTMLButtonElement>('#theme-toggle-btn')!.click()
+    await nextTick()
+    expect(document.documentElement.dataset.theme).toBe('light')
+    onDarkChange!({ matches: true } as MediaQueryListEvent)
+    await nextTick()
+    expect(document.documentElement.dataset.theme).toBe('light')
+    localStorage.removeItem('portfolio-theme')
   })
 })
 

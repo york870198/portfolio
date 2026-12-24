@@ -263,7 +263,7 @@ main[tabindex="-1"]:focus {
 
 @page {
   size: A4 portrait;
-  margin: 12mm 14mm;
+  margin: 10mm 13mm;
 }
 
 @media print {
@@ -292,10 +292,10 @@ main[tabindex="-1"]:focus {
 
   html,
   body {
-    background: #ffffff !important;
+    background: var(--bg-primary) !important;
     color: var(--text-primary) !important;
-    font-size: 13px !important;
-    line-height: 1.5 !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -309,10 +309,6 @@ main[tabindex="-1"]:focus {
   .app-layout,
   .main-content {
     display: block !important;
-  }
-
-  .resume-section {
-    margin-top: 1.5rem !important;
   }
 
   .resume-profile-header,

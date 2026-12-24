@@ -150,17 +150,22 @@ const { t } = useI18n({ useScope: 'global' })
 @media print {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 0.75rem !important;
+    gap: 0.65rem !important;
   }
 
   .skill-category-block {
-    padding: 0.85rem !important;
+    gap: 0.45rem !important;
+    padding: 0.65rem 0.8rem !important;
     border: 1px solid var(--border-print) !important; /* taste-skill-ignore */
-    background: #ffffff !important;
+    background: var(--bg-primary) !important;
+  }
+
+  .skills-sublist {
+    gap: 0.25rem !important;
   }
 
   .skill-li {
-    font-size: 0.9rem !important;
+    font-size: var(--text-small) !important;
   }
 }
 </style>

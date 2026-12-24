@@ -34,7 +34,7 @@ function changeLanguage(event: Event) {
   border-radius: var(--radius-control);
   color: var(--text-primary);
   background: var(--bg-surface);
-  font: 500 0.875rem var(--font-sans);
+  font: 500 var(--text-small) var(--font-sans);
   cursor: pointer;
   transition: background-color var(--transition-fast);
 }

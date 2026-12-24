@@ -19,8 +19,8 @@ const menuToggle = ref<HTMLButtonElement>()
 let printFrame: HTMLIFrameElement | undefined
 let printTimeout: number | undefined
 
-const desktopQuery = window.matchMedia('(min-width: 961px)')
-const narrowQuery = window.matchMedia('(max-width: 600px)')
+const desktopQuery = window.matchMedia('(min-width: 60.0625em)')
+const narrowQuery = window.matchMedia('(max-width: 37.5em)')
 const isNarrow = ref(narrowQuery.matches)
 
 function onNarrow(event: MediaQueryListEvent) { isNarrow.value = event.matches }
@@ -118,52 +118,54 @@ const { t } = useI18n({ useScope: 'global' })
 
 <template>
   <header id="main-navbar" ref="header" class="navbar-header" @keydown="onEscape">
-    <div class="container navbar-container">
-      <div class="navbar-left">
-        <NavigationLink to="/" class="navbar-brand" id="nav-brand-link" @click="closeMobileMenu">
-          <span class="brand-name">Fay Chung</span>
-        </NavigationLink>
+    <div class="navbar-bar">
+      <div class="container navbar-container">
+        <div class="navbar-left">
+          <NavigationLink to="/" class="navbar-brand" id="nav-brand-link" @click="closeMobileMenu">
+            <span class="brand-name">Fay Chung</span>
+          </NavigationLink>
 
-        <nav class="desktop-nav" :aria-label="t('common.navbar.mainNavigation')">
-          <ul class="nav-list">
-            <li v-for="item in navRoutes" :key="item.name">
-              <NavigationLink
-                :to="{ path: item.path, hash: item.hash }"
-                class="nav-link"
-                :id="`nav-link-${item.name}`"
-                :aria-current="route.path === '/' && route.hash === item.hash ? 'location' : undefined"
-              >
-                {{ t(item.titleKey) }}
-              </NavigationLink>
-            </li>
-          </ul>
-        </nav>
-      </div>
+          <nav class="desktop-nav" :aria-label="t('common.navbar.mainNavigation')">
+            <ul class="nav-list">
+              <li v-for="item in navRoutes" :key="item.name">
+                <NavigationLink
+                  :to="{ path: item.path, hash: item.hash }"
+                  class="nav-link"
+                  :id="`nav-link-${item.name}`"
+                  :aria-current="route.path === '/' && route.hash === item.hash ? 'location' : undefined"
+                >
+                  {{ t(item.titleKey) }}
+                </NavigationLink>
+              </li>
+            </ul>
+          </nav>
+        </div>
 
-      <div class="navbar-actions">
-        <LanguageSwitcher v-if="!isNarrow" />
-        <ThemeToggle v-if="!isNarrow" />
-        <button
-          v-if="!isResume"
-          id="nav-download-resume-btn"
-          class="btn-primary btn-download-resume"
-          @click="handleDownloadResume"
-          :disabled="isGeneratingPdf"
-          :aria-label="isGeneratingPdf ? undefined : t('common.navbar.downloadResumePdf')"
-        >
-          {{ isGeneratingPdf ? t('common.navbar.preparing') : t('common.navbar.downloadResume') }}
-        </button>
-        <button
-          ref="menuToggle"
-          id="mobile-menu-toggle"
-          class="mobile-toggle"
-          @click="toggleMobileMenu"
-          :aria-label="isMobileMenuOpen ? t('common.navbar.closeMenu') : t('common.navbar.openMenu')"
-          :aria-expanded="isMobileMenuOpen"
-          aria-controls="mobile-dropdown-menu"
-        >
-          <Icon :name="isMobileMenuOpen ? 'close' : 'menu'" />
-        </button>
+        <div class="navbar-actions">
+          <LanguageSwitcher v-if="!isNarrow" />
+          <ThemeToggle v-if="!isNarrow" />
+          <button
+            v-if="!isResume"
+            id="nav-download-resume-btn"
+            class="btn-primary btn-download-resume"
+            @click="handleDownloadResume"
+            :disabled="isGeneratingPdf"
+            :aria-label="isGeneratingPdf ? undefined : t('common.navbar.downloadResumePdf')"
+          >
+            {{ isGeneratingPdf ? t('common.navbar.preparing') : t('common.navbar.downloadResume') }}
+          </button>
+          <button
+            ref="menuToggle"
+            id="mobile-menu-toggle"
+            class="mobile-toggle"
+            @click="toggleMobileMenu"
+            :aria-label="isMobileMenuOpen ? t('common.navbar.closeMenu') : t('common.navbar.openMenu')"
+            :aria-expanded="isMobileMenuOpen"
+            aria-controls="mobile-dropdown-menu"
+          >
+            <Icon :name="isMobileMenuOpen ? 'close' : 'menu'" />
+          </button>
+        </div>
       </div>
     </div>
 
@@ -182,15 +184,15 @@ const { t } = useI18n({ useScope: 'global' })
             </NavigationLink>
           </li>
         </ul>
-        <button
+        <NavigationLink
           v-if="!isResume"
+          :to="{ path: '/resume', query: { print: 'true' } }"
           class="btn-primary mobile-download-btn"
-          @click="handleDownloadResume"
-          :disabled="isGeneratingPdf"
           id="mobile-download-resume-btn"
+          @click="closeMobileMenu"
         >
-          {{ isGeneratingPdf ? t('common.navbar.preparingResume') : t('common.navbar.mobileDownloadResume') }}
-        </button>
+          {{ t('common.navbar.downloadResume') }}
+        </NavigationLink>
         <div v-if="isNarrow" class="mobile-settings">
           <LanguageSwitcher />
           <ThemeToggle />
@@ -204,23 +206,32 @@ const { t } = useI18n({ useScope: 'global' })
 .navbar-header {
   position: sticky;
   top: 0;
-  height: var(--navbar-height);
-  background: var(--bg-navbar);
   z-index: 100;
+}
+
+.navbar-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  min-height: var(--navbar-height);
+  padding-block: 0.4rem;
+  background: var(--bg-navbar);
 }
 
 .navbar-container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  height: 100%;
-  gap: 1.5rem;
+  gap: 0.5rem 1.5rem;
 }
 
 .navbar-left {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: 0.25rem clamp(1.25rem, 3.5vw, 3.5rem);
   min-width: 0;
 }
 
@@ -240,6 +251,7 @@ const { t } = useI18n({ useScope: 'global' })
 
 .nav-list {
   display: flex;
+  flex-wrap: wrap;
   list-style: none;
   gap: 0.25rem;
 }
@@ -268,9 +280,11 @@ const { t } = useI18n({ useScope: 'global' })
 
 .navbar-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
   flex-shrink: 0;
+  max-width: 100%;
 }
 
 .btn-download-resume {
@@ -299,7 +313,8 @@ const { t } = useI18n({ useScope: 'global' })
 
 .mobile-scrim {
   position: fixed;
-  inset: var(--navbar-height) 0 0;
+  inset: 0;
+  z-index: 1;
   background: var(--bg-scrim);
 }
 
@@ -307,6 +322,7 @@ const { t } = useI18n({ useScope: 'global' })
   position: absolute;
   top: 100%;
   left: 0;
+  z-index: 2;
   width: 100%;
   padding: 1rem var(--gutter) 1.5rem;
   background: var(--bg-mobile-menu);
@@ -350,10 +366,10 @@ const { t } = useI18n({ useScope: 'global' })
 .mobile-settings :deep(.language-select) {
   flex: 1;
   max-width: none;
-  font-size: 16px;
+  font-size: var(--text-body);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
   .desktop-nav {
     display: none;
   }
@@ -363,13 +379,13 @@ const { t } = useI18n({ useScope: 'global' })
   }
 }
 
-@media (min-width: 601px) {
+@media (min-width: 37.5625em) {
   .mobile-download-btn {
     display: none;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .btn-download-resume {
     display: none;
   }

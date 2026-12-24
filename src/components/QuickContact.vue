@@ -59,16 +59,21 @@ const { t } = useI18n({ useScope: 'global' })
   gap: 0.65rem;
   position: relative;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .quick-contact-btn {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
   min-height: 44px;
   font-size: inherit;
   font-weight: 500;
   color: var(--text-primary);
   text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .variant-inline {
@@ -81,11 +86,17 @@ const { t } = useI18n({ useScope: 'global' })
   text-underline-offset: 0.24em;
 }
 
+.variant-inline.is-copied .btn-text {
+  opacity: 0;
+}
+
 .quick-contact-wrapper.is-inline .copy-status:not(:empty) {
   position: absolute;
-  left: 0;
-  top: calc(100% + 6px);
-  z-index: 10;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  max-width: 100%;
 }
 
 .variant-inline:hover,

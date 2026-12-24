@@ -1,12 +1,21 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { computed, nextTick, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Navbar from '@/components/Navbar.vue'
 import NavigationLink from '@/components/NavigationLink.vue'
+import { subscribeSystemTheme } from '@/theme'
 
 const route = useRoute()
 const isResume = computed(() => route.name === 'resume')
+
+let unsubscribeTheme: (() => void) | undefined
+onMounted(() => {
+  unsubscribeTheme = subscribeSystemTheme()
+})
+onUnmounted(() => {
+  unsubscribeTheme?.()
+})
 watch(() => route.path, async () => {
   await nextTick()
   const heading = document.querySelector<HTMLElement>('main h1')
