@@ -11,7 +11,7 @@ const contributions = ['delivery', 'requirements', 'api', 'verification'] as con
 </script>
 
 <template>
-  <article id="vue3-rebuild" class="work-experience resume-block">
+  <article id="vue3-rebuild" :class="['work-experience', 'resume-block', { 'is-compact': props.compact }]">
     <div class="work-meta">
       <component :is="`h${props.headingLevel}`" class="work-employer">{{ t('experience.employer') }}</component>
       <p class="work-roles">{{ t('experience.roles') }}</p>
@@ -53,6 +53,11 @@ const contributions = ['delivery', 'requirements', 'api', 'verification'] as con
   font-weight: 700;
 }
 
+.work-experience.is-compact .work-employer,
+.work-experience.is-compact .work-project-title {
+  font-size: var(--text-body);
+}
+
 .work-roles {
   font-size: var(--text-body);
   font-weight: 600;
@@ -86,7 +91,7 @@ const contributions = ['delivery', 'requirements', 'api', 'verification'] as con
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--text-primary);
-  max-width: 66ch;
+  max-width: var(--measure-prose);
 }
 
 .work-contributions {
@@ -101,7 +106,7 @@ const contributions = ['delivery', 'requirements', 'api', 'verification'] as con
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 68ch;
+  max-width: var(--measure-prose);
 }
 
 .work-contributions strong {

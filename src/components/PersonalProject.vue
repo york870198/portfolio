@@ -67,7 +67,7 @@ const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> 
           {{ t(`${contentKey}.${item}`) }}
         </li>
         <!-- Keep full URL text visible in compact/print mode so printed PDF readers can access every link. -->
-        <li v-for="link in projectLinks[props.project]" :key="link.label">
+        <li v-for="link in projectLinks[props.project]" :key="link.label" class="project-link-item">
           <strong>{{ t(`${contentKey}.labels.${link.label}`) }}</strong>
           <a :href="link.href" target="_blank" rel="noopener noreferrer" class="project-url">
             {{ !props.compact && link.actionKey ? t(`${contentKey}.${link.actionKey}`) : link.text }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
@@ -80,16 +80,14 @@ const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> 
 
 <style scoped>
 .personal-project {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
-  gap: clamp(1rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
   padding: clamp(1.25rem, 2.5vw, 2rem);
   background: var(--bg-surface);
-  align-items: start;
 }
 
 .personal-project.is-compact {
-  grid-template-columns: 1fr;
   gap: 0.65rem;
 }
 
@@ -103,6 +101,10 @@ const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> 
 .project-title {
   font-size: var(--text-lead);
   font-weight: 700;
+}
+
+.personal-project.is-compact .project-title {
+  font-size: var(--text-body);
 }
 
 .project-badge {
@@ -128,7 +130,7 @@ const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> 
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--text-primary);
-  max-width: 66ch;
+  max-width: var(--measure-prose);
 }
 
 .project-details {
@@ -142,6 +144,7 @@ const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> 
   font-size: var(--text-body);
   line-height: 1.6;
   color: var(--text-secondary);
+  max-width: var(--measure-prose);
 }
 
 .project-details strong {
@@ -149,21 +152,30 @@ const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> 
   font-weight: 600;
 }
 
+.project-link-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.25rem;
+  min-height: 44px;
+}
+
+.personal-project.is-compact .project-link-item {
+  max-width: none;
+}
+
 .project-url {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.4;
   overflow-wrap: anywhere;
   color: var(--text-primary);
   text-decoration: underline;
-  margin-left: 0.2rem;
 }
 
 .project-url:hover {
   color: var(--accent-text);
-}
-
-@media (max-width: 820px) {
-  .personal-project {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media print {
@@ -172,6 +184,17 @@ const projectLinks: Record<'mountainDog' | 'scratchTicketBoard', ProjectLink[]> 
     padding: 0.9rem !important;
     border: 1px solid var(--border-print) !important; /* taste-skill-ignore */
     background: #ffffff !important;
+  }
+
+  .project-link-item {
+    display: block !important;
+    min-height: auto !important;
+  }
+
+  .project-url {
+    display: inline !important;
+    min-height: auto !important;
+    margin-left: 0.2rem;
   }
 }
 </style>

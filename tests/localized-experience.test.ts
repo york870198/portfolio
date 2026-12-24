@@ -87,6 +87,19 @@ describe('localized single-page overview and printable resume', () => {
     expect(main.querySelector('#mountain-dog a[href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"]')).not.toBeNull()
     expect(main.querySelector('#mountain-dog a[href="https://indie-dev-fayang.com/mountaindog/"]')).not.toBeNull()
     expect(main.querySelector('#skills a[href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"]')).not.toBeNull()
+
+    // Stage text previews stay concise instead of duplicating full specification bullets shown below
+    expect(document.querySelector('#work-panel-mountainDog .stage-spec-list')).toBeNull()
+    expect(document.querySelector('#work-panel-vue3Rebuild .stage-spec-list')).toBeNull()
+  })
+
+  it.each(['zh-TW', 'en'])('wraps contact icons inside interactive links on %s resume', async locale => {
+    await mountSite(`/resume?lang=${locale}`)
+    const contactLinks = [...document.querySelectorAll<HTMLAnchorElement>('.profile-contact-grid a.contact-link')]
+    expect(contactLinks).toHaveLength(4)
+    for (const link of contactLinks) {
+      expect(link.querySelector('svg.icon')).not.toBeNull()
+    }
   })
 
   it.each(['zh-TW', 'en'])('includes both projects and printable tool URLs without the screenshot in the %s resume', async locale => {

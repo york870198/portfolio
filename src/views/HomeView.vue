@@ -150,13 +150,15 @@ const { t } = useI18n({ useScope: 'global' })
               :class="['stage-panel', { 'is-hidden': activeWork !== 'scratchTicketBoard' }]"
             >
               <figure class="stage-figure" data-ui>
-                <img
-                  :src="scratchTicketBoardPreview"
-                  :alt="t('projects.scratchTicketBoard.previewAlt')"
-                  width="1856"
-                  height="1157"
-                  decoding="async"
-                />
+                <div class="stage-media-frame">
+                  <img
+                    :src="scratchTicketBoardPreview"
+                    :alt="t('projects.scratchTicketBoard.previewAlt')"
+                    width="1856"
+                    height="1157"
+                    decoding="async"
+                  />
+                </div>
                 <figcaption class="stage-caption">
                   <span>{{ t('projects.scratchTicketBoard.previewCaption') }}</span>
                   <div class="stage-links">
@@ -186,33 +188,25 @@ const { t } = useI18n({ useScope: 'global' })
               <p class="stage-status tnum">{{ t('projects.mountainDog.period') }}</p>
               <h3 class="stage-heading">{{ t('projects.mountainDog.title') }}</h3>
               <p class="stage-summary">{{ t('projects.mountainDog.summary') }}</p>
-              <ul class="stage-spec-list">
-                <li><strong>{{ t('projects.mountainDog.labels.approach') }}</strong> {{ t('projects.mountainDog.approach') }}</li>
-                <li><strong>{{ t('projects.mountainDog.labels.stack') }}</strong> {{ t('projects.mountainDog.stack') }}</li>
-                <li class="tnum"><strong>{{ t('projects.mountainDog.labels.outcome') }}</strong> {{ t('projects.mountainDog.outcome') }}</li>
-                <li>
-                  <strong>{{ t('projects.mountainDog.labels.googlePlay') }}</strong>
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="stage-link"
-                  >
-                    {{ t('projects.mountainDog.visitGooglePlay') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
-                  </a>
-                </li>
-                <li>
-                  <strong>{{ t('projects.mountainDog.labels.developerSite') }}</strong>
-                  <a
-                    href="https://indie-dev-fayang.com/mountaindog/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="stage-link"
-                  >
-                    {{ t('projects.mountainDog.visitDeveloperSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
-                  </a>
-                </li>
-              </ul>
+              <p class="stage-outcome tnum">{{ t('projects.mountainDog.outcome') }}</p>
+              <div class="stage-actions">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.fayang.mountaindoggame"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link"
+                >
+                  {{ t('projects.mountainDog.visitGooglePlay') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                </a>
+                <a
+                  href="https://indie-dev-fayang.com/mountaindog/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link"
+                >
+                  {{ t('projects.mountainDog.visitDeveloperSite') }}<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+                </a>
+              </div>
             </div>
 
             <div
@@ -227,10 +221,7 @@ const { t } = useI18n({ useScope: 'global' })
               <p class="stage-status tnum">{{ t('experience.period') }} · {{ t('experience.promotion') }}</p>
               <h3 class="stage-heading">{{ t('experience.projectTitle') }}</h3>
               <p class="stage-summary">{{ t('projects.vue3Rebuild.summary') }}</p>
-              <ul class="stage-spec-list">
-                <li><strong>{{ t('experience.labels.delivery') }}</strong> {{ t('resume.project.delivery') }}</li>
-                <li><strong>{{ t('experience.labels.requirements') }}</strong> {{ t('resume.project.requirements') }}</li>
-              </ul>
+              <p class="stage-outcome">{{ t('experience.outcome') }}</p>
               <NavigationLink :to="{ path: '/', hash: '#experience' }" class="stage-jump-link">
                 {{ t('projects.vue3Rebuild.readFull') }}
               </NavigationLink>
@@ -238,7 +229,7 @@ const { t } = useI18n({ useScope: 'global' })
           </div>
         </div>
 
-        <!-- Complete specifications for both personal projects remain scannable by scroll alone. -->
+        <!-- Personal project specifications sit side-by-side below the interactive preview stage. -->
         <div class="projects-catalog">
           <div data-reveal>
             <PersonalProject project="scratchTicketBoard" :heading-level="3" />
@@ -277,7 +268,7 @@ const { t } = useI18n({ useScope: 'global' })
         <div class="skills-evidence">
           <h3 class="subsection-title" data-reveal>{{ t('skills.proof.heading') }}</h3>
           <div class="proof-list">
-            <div class="proof-row" data-reveal>
+            <div class="proof-item" data-reveal>
               <p class="proof-name">{{ t('skills.proof.vueTitle') }}</p>
               <p class="proof-detail">{{ t('skills.proof.vueDetail') }}</p>
               <NavigationLink :to="{ path: '/', hash: '#experience' }" id="work-evidence-link" class="proof-link">
@@ -285,7 +276,7 @@ const { t } = useI18n({ useScope: 'global' })
               </NavigationLink>
             </div>
 
-            <div class="proof-row" data-reveal data-reveal-delay="1">
+            <div class="proof-item" data-reveal data-reveal-delay="1">
               <p class="proof-name">{{ t('skills.proof.toolTitle') }}</p>
               <p class="proof-detail">{{ t('skills.proof.toolDetail') }}</p>
               <NavigationLink :to="{ path: '/', hash: '#scratch-ticket-board' }" id="tool-evidence-link" class="proof-link">
@@ -293,7 +284,7 @@ const { t } = useI18n({ useScope: 'global' })
               </NavigationLink>
             </div>
 
-            <div class="proof-row" data-reveal data-reveal-delay="2">
+            <div class="proof-item" data-reveal data-reveal-delay="2">
               <p class="proof-name">{{ t('skills.proof.appTitle') }}</p>
               <p class="proof-detail">{{ t('skills.proof.appDetail') }}</p>
               <a
@@ -377,7 +368,7 @@ const { t } = useI18n({ useScope: 'global' })
 
 /* First Viewport: Monumental Identity Header + 4-Column Specification Ledger */
 .hero-band {
-  padding-top: clamp(1.5rem, 3vw, 2.75rem);
+  padding-top: clamp(1.15rem, 2vw, 1.75rem);
 }
 
 .hero-header {
@@ -413,7 +404,7 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: var(--text-body);
   line-height: 1.6;
   color: var(--text-primary);
-  max-width: 56ch;
+  max-width: var(--measure-prose);
 }
 
 .hero-mobile-cta {
@@ -422,19 +413,19 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .spec-ledger {
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(1.25rem, 2vw, 1.75rem);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bg-surface);
+  gap: 2px;
+  background: var(--bg-primary);
 }
 
 .spec-cell {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.3rem;
-  padding: 1.15rem 1.35rem;
+  padding: 0.95rem 1.25rem;
   background: var(--bg-surface);
 }
 
@@ -451,14 +442,14 @@ const { t } = useI18n({ useScope: 'global' })
   line-height: 1.4;
 }
 
-/* Selected Work Asymmetric 38/62 Interactive Stage */
+/* Selected Work Asymmetric Interactive Stage */
 .projects-section {
-  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-top: clamp(1.25rem, 2vw, 1.75rem);
 }
 
 .work-stage {
   display: grid;
-  grid-template-columns: minmax(0, 0.39fr) minmax(0, 0.61fr);
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
   gap: clamp(1.5rem, 3.2vw, 3rem);
   align-items: start;
 }
@@ -495,12 +486,14 @@ const { t } = useI18n({ useScope: 'global' })
   width: 11px;
   height: 11px;
   margin-top: 0.42rem;
-  background: var(--bg-surface-strong);
-  transition: background-color var(--transition-fast);
+  background: transparent;
+  border: 2px solid var(--text-muted);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .ledger-row.is-active .ledger-indicator {
   background: var(--accent-primary);
+  border-color: var(--accent-primary);
 }
 
 .ledger-copy {
@@ -524,33 +517,53 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .stage-viewport {
-  display: grid;
   min-width: 0;
 }
 
 .stage-panel {
-  grid-area: 1 / 1;
   min-width: 0;
-  min-height: 100%;
-  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .stage-panel:not(.is-hidden) {
+    animation: stage-settle 220ms var(--ease-out) both;
+  }
+}
+
+@keyframes stage-settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .stage-panel.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(6px);
+  display: none;
 }
 
 .stage-figure {
   margin: 0;
 }
 
+.stage-media-frame {
+  padding: clamp(0.45rem, 0.9vw, 0.75rem);
+  background: var(--bg-surface);
+}
+
 .stage-figure img {
   display: block;
   width: 100%;
   height: auto;
-  background: #ffffff;
+  background: var(--bg-primary);
+  transition: filter var(--transition-fast);
+}
+
+:global([data-theme="dark"]) .stage-figure img {
+  filter: brightness(0.86);
 }
 
 .stage-caption {
@@ -558,16 +571,17 @@ const { t } = useI18n({ useScope: 'global' })
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.4rem 1.25rem;
-  margin-top: 0.85rem;
+  gap: 0.35rem 1rem;
+  margin-top: 0.55rem;
   font-size: var(--text-small);
   color: var(--text-secondary);
 }
 
-.stage-links {
+.stage-links,
+.stage-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.15rem;
+  gap: 0.25rem 0.65rem;
 }
 
 .stage-link,
@@ -578,6 +592,16 @@ const { t } = useI18n({ useScope: 'global' })
   font-weight: 600;
   color: var(--text-primary);
   text-decoration: underline;
+}
+
+.stage-links .stage-link {
+  min-width: 44px;
+  justify-content: center;
+  padding-inline: 0.35rem;
+}
+
+.stage-actions .stage-link {
+  padding-right: 0.5rem;
 }
 
 .stage-link:hover,
@@ -591,7 +615,7 @@ const { t } = useI18n({ useScope: 'global' })
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.9rem;
 }
 
 .stage-status {
@@ -608,31 +632,30 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--text-primary);
-  max-width: 58ch;
+  max-width: var(--measure-prose);
 }
 
-.stage-spec-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.stage-spec-list li {
+.stage-outcome {
   font-size: var(--text-body);
   line-height: 1.6;
   color: var(--text-secondary);
-}
-
-.stage-spec-list strong {
-  color: var(--text-primary);
+  max-width: var(--measure-prose);
 }
 
 .projects-catalog {
-  margin-top: clamp(3rem, 5vw, 4.5rem);
+  margin-top: clamp(2.75rem, 4.5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.projects-catalog > div {
   display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+}
+
+.projects-catalog :deep(.personal-project) {
+  width: 100%;
 }
 
 /* General Section Rhythm */
@@ -656,7 +679,7 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 64ch;
+  max-width: var(--measure-prose);
 }
 
 .subsection-title {
@@ -671,17 +694,17 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .proof-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.proof-row {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.28fr) minmax(0, 0.54fr) auto;
-  gap: 0.75rem 1.75rem;
-  align-items: center;
-  padding: 1.25rem 1.5rem;
+.proof-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 1.15rem 1.25rem;
   background: var(--bg-surface);
 }
 
@@ -692,20 +715,27 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .proof-detail {
-  font-size: var(--text-body);
+  font-size: var(--text-small);
   line-height: 1.55;
   color: var(--text-secondary);
+  max-width: var(--measure-prose);
+  flex: 1;
 }
 
 .proof-link {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   min-height: 44px;
   font-size: var(--text-small);
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--text-primary);
   text-decoration: underline;
   white-space: nowrap;
+}
+
+.proof-link:hover {
+  color: var(--accent-text);
 }
 
 /* Contact Closing Band */
@@ -727,7 +757,7 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--text-secondary);
-  max-width: 52ch;
+  max-width: var(--measure-prose);
 }
 
 .contact-actions {
@@ -823,9 +853,12 @@ const { t } = useI18n({ useScope: 'global' })
     grid-template-columns: 1fr;
   }
 
-  .proof-row {
+  .projects-catalog {
     grid-template-columns: 1fr;
-    gap: 0.35rem;
+  }
+
+  .proof-list {
+    grid-template-columns: 1fr;
   }
 
   .contact-band {

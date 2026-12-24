@@ -67,7 +67,7 @@ const { t } = useI18n({ useScope: 'global' })
 </script>
 
 <template>
-  <div class="skills-grid">
+  <div :class="['skills-grid', { 'is-compact': props.compact }]">
     <div v-for="cat in skillCategories" :key="cat.id" class="skill-category-block">
       <h3 class="category-title">{{ t(cat.nameKey) }}</h3>
       <ul class="skills-sublist">
@@ -100,6 +100,10 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: var(--text-lead);
   font-weight: 700;
   color: var(--text-primary);
+}
+
+.skills-grid.is-compact .category-title {
+  font-size: var(--text-body);
 }
 
 .skills-sublist {

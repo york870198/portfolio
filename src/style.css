@@ -25,6 +25,7 @@
   --navbar-height: 76px;
   --container-max-width: 1376px;
   --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --measure-prose: 36rem;
   --radius-control: 2px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: 180ms var(--ease-out);
@@ -268,6 +269,7 @@ main[tabindex="-1"]:focus {
     --accent-text: #b22a10;
     --accent-ink: #ffffff;
     --border-print: #c6cbd2;
+    --measure-prose: none;
   }
 
   #main-navbar,

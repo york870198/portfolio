@@ -39,7 +39,7 @@ const { t } = useI18n({ useScope: 'global' })
 </script>
 
 <template>
-  <div class="quick-contact-wrapper">
+  <div :class="['quick-contact-wrapper', { 'is-inline': props.variant === 'inline' }]">
     <button
       :id="props.id"
       :class="['quick-contact-btn', `variant-${props.variant}`, { 'is-copied': copied }]"
@@ -72,9 +72,20 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .variant-inline {
-  padding: 0;
+  min-height: 44px;
+  padding: 11px 0;
+  margin-block: -11px;
+  font-weight: inherit;
+  line-height: inherit;
   text-decoration: underline;
   text-underline-offset: 0.24em;
+}
+
+.quick-contact-wrapper.is-inline .copy-status:not(:empty) {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 10;
 }
 
 .variant-inline:hover,

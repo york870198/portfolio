@@ -50,32 +50,29 @@ const { t } = useI18n({ useScope: 'global' })
         </div>
 
         <div class="profile-contact-grid">
-          <div class="contact-item">
+          <a href="mailto:york870198@gmail.com" class="contact-item contact-link">
             <Icon name="mail" class="contact-icon" />
-            <a href="mailto:york870198@gmail.com" class="contact-link">york870198@gmail.com</a>
-          </div>
+            <span class="contact-link-text">york870198@gmail.com</span>
+          </a>
           <div class="contact-item">
             <Icon name="pin" class="contact-icon" />
             <span>{{ t('resume.concise.location') }}</span>
           </div>
-          <div class="contact-item">
+          <a href="https://github.com/york870198" target="_blank" rel="noopener noreferrer" class="contact-item contact-link">
             <Icon name="code" class="contact-icon" />
-            <a href="https://github.com/york870198" target="_blank" rel="noopener noreferrer" class="contact-link">
-              github.com/york870198<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
-            </a>
-          </div>
-          <div class="contact-item">
+            <span class="contact-link-text">github.com/york870198</span>
+            <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+          </a>
+          <a href="https://www.linkedin.com/in/fay-chung-682698224/" target="_blank" rel="noopener noreferrer" class="contact-item contact-link">
             <Icon name="briefcase" class="contact-icon" />
-            <a href="https://www.linkedin.com/in/fay-chung-682698224/" target="_blank" rel="noopener noreferrer" class="contact-link">
-              LinkedIn: Fay Chung<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
-            </a>
-          </div>
-          <div class="contact-item">
+            <span class="contact-link-text">LinkedIn: Fay Chung</span>
+            <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+          </a>
+          <a href="https://york870198.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="contact-item contact-link">
             <Icon name="document" class="contact-icon" />
-            <a href="https://york870198.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="contact-link">
-              york870198.github.io/portfolio<span class="sr-only">{{ t('common.opensInNewTab') }}</span>
-            </a>
-          </div>
+            <span class="contact-link-text">york870198.github.io/portfolio</span>
+            <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
+          </a>
         </div>
       </header>
 
@@ -177,7 +174,7 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: var(--text-body);
   line-height: 1.7;
   color: var(--text-secondary);
-  max-width: 65ch;
+  max-width: var(--measure-prose);
 }
 
 .profile-contact-grid {
@@ -202,9 +199,13 @@ const { t } = useI18n({ useScope: 'global' })
 
 .contact-link {
   min-width: 0;
-  overflow-wrap: anywhere;
   color: var(--text-primary);
   font-weight: 500;
+}
+
+.contact-link-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-decoration: underline;
 }
 
@@ -228,6 +229,8 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: var(--text-lead);
   font-weight: 700;
   letter-spacing: -0.02em;
+  padding: 0.45rem 0.9rem;
+  background: var(--bg-surface);
 }
 
 .section-content-flow {
@@ -240,6 +243,10 @@ const { t } = useI18n({ useScope: 'global' })
   color: var(--text-secondary);
   font-size: var(--text-body);
   line-height: 1.75;
+}
+
+.resume-body p {
+  max-width: var(--measure-prose);
 }
 
 .resume-body ul {
@@ -285,6 +292,9 @@ const { t } = useI18n({ useScope: 'global' })
   }
 
   .resume-section-title {
+    padding: 0 0 0.3rem !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--border-print) !important; /* taste-skill-ignore */
     break-after: avoid !important;
     page-break-after: avoid !important;
   }
