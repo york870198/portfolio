@@ -167,7 +167,7 @@ const { t } = useI18n({ useScope: 'global' })
 .profile-title {
   font-size: var(--text-lead);
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--text-secondary);
 }
 
 .profile-summary {
@@ -193,8 +193,13 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .contact-icon {
-  color: var(--accent-text);
+  color: var(--text-muted);
   font-size: var(--text-body);
+  transition: color var(--transition-fast);
+}
+
+.contact-link:hover .contact-icon {
+  color: var(--accent-text);
 }
 
 .contact-link {

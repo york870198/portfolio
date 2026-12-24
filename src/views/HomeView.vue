@@ -7,6 +7,8 @@ import WorkExperience from '@/components/WorkExperience.vue'
 import PersonalProject from '@/components/PersonalProject.vue'
 import SkillGrid from '@/components/SkillGrid.vue'
 import scratchTicketBoardPreview from '@/assets/scratch-ticket-board.png'
+import scratchTicketBoardWebp800 from '@/assets/scratch-ticket-board-800.webp'
+import scratchTicketBoardWebpFull from '@/assets/scratch-ticket-board.webp'
 
 type WorkItemId = 'scratchTicketBoard' | 'mountainDog' | 'vue3Rebuild'
 
@@ -151,13 +153,21 @@ const { t } = useI18n({ useScope: 'global' })
             >
               <figure class="stage-figure" data-ui>
                 <div class="stage-media-frame">
-                  <img
-                    :src="scratchTicketBoardPreview"
-                    :alt="t('projects.scratchTicketBoard.previewAlt')"
-                    width="1856"
-                    height="1157"
-                    decoding="async"
-                  />
+                  <picture>
+                    <source
+                      type="image/webp"
+                      :srcset="`${scratchTicketBoardWebp800} 800w, ${scratchTicketBoardWebpFull} 1856w`"
+                      sizes="(max-width: 1040px) calc(100vw - 2.5rem), (max-width: 1376px) 54vw, 720px"
+                    />
+                    <img
+                      :src="scratchTicketBoardPreview"
+                      :alt="t('projects.scratchTicketBoard.previewAlt')"
+                      width="1856"
+                      height="1157"
+                      fetchpriority="high"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
                 <figcaption class="stage-caption">
                   <span>{{ t('projects.scratchTicketBoard.previewCaption') }}</span>
@@ -314,7 +324,7 @@ const { t } = useI18n({ useScope: 'global' })
                 id="quick-contact-btn"
                 email="york870198@gmail.com"
                 label="york870198@gmail.com"
-                variant="primary"
+                variant="ink"
               />
               <NavigationLink to="/resume" class="contact-resume-link">
                 {{ t('contact.resumeLink') }}
@@ -866,16 +876,16 @@ const { t } = useI18n({ useScope: 'global' })
   }
 }
 
-@media (max-width: 960px) {
-  .hero-mobile-cta {
-    display: block;
-  }
-}
-
 @media (max-width: 820px) {
   .hero-header {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-mobile-cta {
+    display: block;
   }
 }
 
@@ -885,11 +895,22 @@ const { t } = useI18n({ useScope: 'global' })
   }
 
   .spec-cell {
-    padding: 0.9rem 1rem;
+    display: grid;
+    grid-template-columns: minmax(4.75rem, 0.32fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    padding: 0.65rem 0.9rem;
   }
 
   .ledger-row {
     padding: 0.95rem 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .spec-cell {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 }
 </style>

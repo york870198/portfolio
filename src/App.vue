@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { nextTick, watch } from 'vue'
+import { computed, nextTick, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Navbar from '@/components/Navbar.vue'
 import NavigationLink from '@/components/NavigationLink.vue'
 
 const route = useRoute()
+const isResume = computed(() => route.name === 'resume')
 watch(() => route.path, async () => {
   await nextTick()
   const heading = document.querySelector<HTMLElement>('main h1')
@@ -30,7 +31,9 @@ const { t } = useI18n({ useScope: 'global' })
         <p class="footer-text">
           {{ t('common.footer', { year: new Date().getFullYear() }) }}
         </p>
-        <NavigationLink to="/resume" class="footer-link">{{ t('hero.viewResume') }}</NavigationLink>
+        <NavigationLink :to="isResume ? '/' : '/resume'" class="footer-link">
+          {{ isResume ? t('common.backHome') : t('hero.viewResume') }}
+        </NavigationLink>
       </div>
     </footer>
   </div>

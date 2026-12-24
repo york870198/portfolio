@@ -87,6 +87,10 @@ const { t } = useI18n({ useScope: 'global' })
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.skills-grid.is-compact {
   gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
@@ -94,6 +98,13 @@ const { t } = useI18n({ useScope: 'global' })
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-surface);
+}
+
+.skills-grid.is-compact .skill-category-block {
+  padding: 0;
+  background: transparent;
 }
 
 .category-title {
@@ -122,6 +133,10 @@ const { t } = useI18n({ useScope: 'global' })
 @media (max-width: 1040px) {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .skills-grid.is-compact {
     gap: 2rem;
   }
 }

@@ -5,7 +5,7 @@ import { ref, onUnmounted } from 'vue'
 interface Props {
   email?: string
   label?: string
-  variant?: 'inline' | 'primary' | 'surface'
+  variant?: 'inline' | 'ink'
   id?: string
 }
 
@@ -93,27 +93,17 @@ const { t } = useI18n({ useScope: 'global' })
   color: var(--accent-text);
 }
 
-.variant-surface {
-  padding: 0.6rem 1.1rem;
-  background: var(--bg-surface-strong);
-  border-radius: var(--radius-control);
-}
-
-.variant-surface:hover {
-  background: var(--accent-primary);
-  color: var(--accent-ink);
-}
-
-.variant-primary {
+.variant-ink {
   padding: 0.65rem 1.25rem;
-  background: var(--accent-primary);
-  color: var(--accent-ink);
+  background: var(--text-primary);
+  color: var(--bg-primary);
   border-radius: var(--radius-control);
   font-weight: 600;
 }
 
-.variant-primary:hover {
-  background: var(--accent-primary-hover);
+.variant-ink:hover {
+  background: var(--text-secondary);
+  color: var(--bg-primary);
 }
 
 .copy-status:not(:empty) {

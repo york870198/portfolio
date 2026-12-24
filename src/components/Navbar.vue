@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { ref, nextTick, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { navRoutes } from '@/router'
 import NavigationLink from './NavigationLink.vue'
@@ -11,6 +11,7 @@ import { resolveLocale } from '@/i18n/locale'
 
 const route = useRoute()
 const router = useRouter()
+const isResume = computed(() => route.name === 'resume')
 const isMobileMenuOpen = ref(false)
 const isGeneratingPdf = ref(false)
 const header = ref<HTMLElement>()
@@ -71,7 +72,6 @@ onUnmounted(() => {
 async function handleDownloadResume() {
   closeMobileMenu()
   if (isGeneratingPdf.value) return
-  if (route.path === '/resume') { window.print(); return }
   isGeneratingPdf.value = true
   printFrame?.remove()
   const iframe = document.createElement('iframe')
@@ -144,6 +144,7 @@ const { t } = useI18n({ useScope: 'global' })
         <LanguageSwitcher v-if="!isNarrow" />
         <ThemeToggle v-if="!isNarrow" />
         <button
+          v-if="!isResume"
           id="nav-download-resume-btn"
           class="btn-primary btn-download-resume"
           @click="handleDownloadResume"
@@ -182,6 +183,7 @@ const { t } = useI18n({ useScope: 'global' })
           </li>
         </ul>
         <button
+          v-if="!isResume"
           class="btn-primary mobile-download-btn"
           @click="handleDownloadResume"
           :disabled="isGeneratingPdf"
@@ -281,10 +283,14 @@ const { t } = useI18n({ useScope: 'global' })
   justify-content: center;
   min-width: 44px;
   height: 44px;
-  font-size: 1.35rem;
   background: var(--bg-surface);
   color: var(--text-primary);
   border-radius: var(--radius-control);
+}
+
+.mobile-toggle :deep(.icon) {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .mobile-toggle:hover {
@@ -348,13 +354,24 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 @media (max-width: 960px) {
-  .desktop-nav,
-  .btn-download-resume {
+  .desktop-nav {
     display: none;
   }
 
   .mobile-toggle {
     display: inline-flex;
+  }
+}
+
+@media (min-width: 601px) {
+  .mobile-download-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .btn-download-resume {
+    display: none;
   }
 }
 </style>

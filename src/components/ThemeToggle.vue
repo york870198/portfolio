@@ -43,7 +43,6 @@ const { t } = useI18n({ useScope: 'global' })
   border-radius: var(--radius-control);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-size: 1.15rem;
 }
 
 .theme-toggle-btn:hover {
@@ -51,6 +50,8 @@ const { t } = useI18n({ useScope: 'global' })
 }
 
 .theme-icon {
+  width: 1.15rem;
+  height: 1.15rem;
   user-select: none;
   line-height: 1;
 }

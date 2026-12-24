@@ -97,16 +97,28 @@ const contributions = ['delivery', 'requirements', 'api', 'verification'] as con
 .work-contributions {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1.05rem;
   list-style: none;
   margin-top: 0.25rem;
 }
 
 .work-contributions li {
+  position: relative;
+  padding-left: 1.15rem;
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--text-secondary);
   max-width: var(--measure-prose);
+}
+
+.work-contributions li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 0.5rem;
+  height: 2px;
+  background: var(--text-muted);
 }
 
 .work-contributions strong {
@@ -139,6 +151,14 @@ const contributions = ['delivery', 'requirements', 'api', 'verification'] as con
     gap: 0.45rem !important;
     padding-left: 1rem !important;
     list-style: disc !important;
+  }
+
+  .work-contributions li {
+    padding-left: 0 !important;
+  }
+
+  .work-contributions li::before {
+    display: none !important;
   }
 }
 </style>

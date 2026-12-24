@@ -75,6 +75,9 @@ describe('localized single-page overview and printable resume', () => {
     const previewImg = main.querySelector('.stage-figure img') as HTMLImageElement
     expect(previewImg).not.toBeNull()
     expect(previewImg.alt).toBeTruthy()
+    expect(previewImg.getAttribute('fetchpriority')).toBe('high')
+    const webpSource = main.querySelector('.stage-figure picture source[type="image/webp"]')
+    expect(webpSource?.getAttribute('srcset')).toContain('800w')
     expect(main.querySelector('a[href="https://www.npmjs.com/package/scratch-ticket-board"]')).not.toBeNull()
 
     // Switching to Mountain Dog shows text-only spec with both Google Play and developer site links
@@ -100,6 +103,8 @@ describe('localized single-page overview and printable resume', () => {
     for (const link of contactLinks) {
       expect(link.querySelector('svg.icon')).not.toBeNull()
     }
+    expect(document.querySelector('#nav-download-resume-btn')).toBeNull()
+    expect(document.querySelector<HTMLAnchorElement>('.app-footer .footer-link')!.getAttribute('href')).toBe(`/portfolio/?lang=${locale}`)
   })
 
   it.each(['zh-TW', 'en'])('includes both projects and printable tool URLs without the screenshot in the %s resume', async locale => {
